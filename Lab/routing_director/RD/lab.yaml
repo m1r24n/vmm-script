@@ -2,26 +2,28 @@
 name: rd
 pod: 
   type: cloud
-  vmmserver: q-pod35-vmm.englab.juniper.net
   user: irzan
-  home_dir : /vmm/data/user_disks/irzan
+  # home_dir : /vmm/data/user_disks/irzan
   dns: 172.16.11.254
 images:   
-  gw: images/gw3.qcow2
-  ubuntu: images/ubuntu24.04.qcow2
-  rd: images/rd/routing-director-2.10.0.g4bec8d5677-disk1.qcow2
+  gw: /vmm/data/user_disks/mochammad.irzan/vmm-images/unix/gw3.qcow2
+  rd: /vmm/data/base_disks/vmm-cloud/routing-director-2.10.0-labpw-v1.qcow2
+  hdb: /vmm/data/base_disks/vmm-cloud/routing-director-2.10.0-ceph-v1.qcow2
+  # gw: /vmm/data/user_disks/irzan/images/gw3.qcow2
+  # rd: /vmm/data/user_disks/irzan/images/rd/routing-director-2.10.0.g4bec8d5677-disk1.qcow2
+  # hdb: /vmm/data/user_disks/irzan/images/hdb.qcow2
 junos_login:
   login: admin
   password: pass01
-wg:
-  tunnel_ip:
-    gw_ip: 192.168.199.254/24
-    ws_ip: 192.168.199.1/24
-  prefix_allowed:
-  - 172.16.10.0/24 
-  - 172.16.11.0/24 
-  - 172.16.12.0/24 
-  - 10.100.255.0/24
+# wg:
+#   tunnel_ip:
+#     gw_ip: 192.168.199.254/24
+#     ws_ip: 192.168.199.1/24
+#   prefix_allowed:
+#   - 172.16.10.0/24 
+#   - 172.16.11.0/24 
+#   - 172.16.12.0/24 
+#   - 10.100.255.0/24
 vm:
   gw:
     type: gw
@@ -35,22 +37,11 @@ vm:
           inet: 172.16.11.254/24
           inet6: fc00:dead:beef:a011::1/64
         dhcp_range: 172.16.11.10-172.16.11.100
-  ac:
-    type: pcmedium
-    os: ubuntu
-    vnc: yes
-    interfaces:
-      em0: 
-        bridge: control
-        family:
-          inet: 172.16.11.100/24
-          inet6: fc00:dead:beef:a011::50/64
-          gateway4: 172.16.11.254
   node1:
     type: pchpv0
     vnc: yes
     os: rd
-    hd2: 100g
+    hd2: yes
     interfaces:
       em0:    
         bridge: control

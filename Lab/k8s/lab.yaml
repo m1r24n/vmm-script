@@ -1,13 +1,11 @@
 ---
 name: k8s
 pod: 
-  type: vmm
-  vmmserver: q-pod32-vmm.englab.juniper.net
   home_dir : /vmm/data/user_disks/irzan
   user: irzan
 images:
-  gw: images/gw.qcow2
-  ubuntu: images/ubuntu24.04.qcow2
+  gw: images/gw3.qcow2
+  ubuntu: images/ubuntu2604.qcow2
 junos_login:
   login: admin
   password: pass01

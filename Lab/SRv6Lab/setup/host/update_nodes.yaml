@@ -46,38 +46,46 @@
         block: |
           network:
             bridges:
-              pe1ge0:
+              r1ge0:
                 openvswitch: {}
                 interfaces:
                 - eth1
-              pe2ge0:
+              r2ge0:
                 openvswitch: {}
                 interfaces:
                 - eth2
-              pe3ge0:
+              r3ge0:
                 openvswitch: {}
                 interfaces:
                 - eth3
-              pe4ge0:
+              r4ge0:
                 openvswitch: {}
                 interfaces:
                 - eth4
-              pe1ge1:
+              r5ge0:
                 openvswitch: {}
                 interfaces:
                 - eth5
-              pe2ge1:
+              r6ge0:
                 openvswitch: {}
                 interfaces:
                 - eth6
-              pe3ge1:
+              r7ge0:
                 openvswitch: {}
                 interfaces:
                 - eth7
-              pe4ge1:
+              r8ge0:
                 openvswitch: {}
                 interfaces:
                 - eth8
+              r9ge0:
+                openvswitch: {}
+                interfaces:
+                - eth9
+              r10ge0:
+                openvswitch: {}
+                interfaces:
+                - eth10
     - name: chmod /etc/netplan/02_net.yaml
       ansible.builtin.file:
         path: /etc/netplan/02_net.yaml

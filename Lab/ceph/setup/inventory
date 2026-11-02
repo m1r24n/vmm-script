@@ -1,0 +1,10 @@
+[all]
+node1
+node2
+node3
+node4
+gw
+client1
+client2
+[all:vars]
+ansible_python_interpreter=python3

@@ -1218,7 +1218,7 @@ def set_gw_v3(d1):
     print("uploading kea-dhcp4.conf to gw")
     ssh=connect_to_gw(d1)
     sftp=ssh.open_sftp()
-    ssh.exec_command("sudo rm  ~/kea-dhcp4.conf")
+    #ssh.exec_command("sudo rm  ~/kea-dhcp4.conf")
     sftp.put(file1,'kea-dhcp4.conf')
     # sftp.close()
     with open(d1['template']['set_gw3']) as f1:
@@ -1845,10 +1845,13 @@ def rewrite_lab_yaml(d1):
     else:
         topo1 = list_topology(d1)
         if d1['name'] in topo1.keys():
+            print(f"rewriting for topology {d1['name']}")
             tid = topo1[d1['name']]
-    write_lab_yaml(d1,tid)
-    get_serial(d1)
-    get_vjunos_mac(d1)
+            write_lab_yaml(d1,tid)
+            get_serial(d1)
+            get_vjunos_mac(d1)
+        else: 
+            print(f"topology {d1['name']} is not running")
 
 def vmm_cloud_auth(d1):
     pass
@@ -1871,12 +1874,17 @@ def write_lab_yaml(d1,tid):
     for i in result.stdout.split("\n"):
         # print(i.rstrip())
         i = i.rstrip().replace('"','')
+        #print(i)
         if 'Running' in i:
             i1 = i.split()[0]
             d2['vm'][i1]={}
         if 'serial_port' in i:
             i2 = i.split()[2]
             d2['vm'][i1]['serial_port']=i2
+        if 'vga_display' in i:
+            i2 = i.split()[2]
+            if i2 != "none":
+                d2['vm'][i1]['vga_display']=i2
         if 'em0' in i:
             i3 = i.split()
             d2['vm'][i1]['mac']=i3[5]
@@ -1998,10 +2006,12 @@ def create_lab_config(d1):
     for i in os_list:
         if i in ['vmx','mx240','mx480','mx960']:
             if 'vmx' in image_list:
-                disk['vmx']=f"{d1['pod']['home_dir']}/{d1['images']['vmx']}"
+                # disk['vmx']=f"{d1['pod']['home_dir']}/{d1['images']['vmx']}"
+                disk['vmx'] = d1['images']['vmx']
         else:
             if i in image_list:
-                disk[i] = f"{d1['pod']['home_dir']}/{d1['images'][i]}"
+                # disk[i] = f"{d1['pod']['home_dir']}/{d1['images'][i]}"
+                disk[i] = d1['images'][i]
     #print(disk,disk['gw'])
     d2={}
     d2['disk']=disk
@@ -2013,12 +2023,15 @@ def create_lab_config(d1):
         dsk = d1['vm'][i]['os']
         #print(f"type {type}, disk {disk[dsk]}")
         #print(param1.vm_type)
-        path1 = f"{d1['pod']['home_dir']}/vm/{d1['name']}/{i}.conf"
+        #path1 = f"{d1['pod']['home_dir']}/vm/{d1['name']}/{i}.conf"
         #print(f"path1 ")
         # dsk2 = f"{d1['pod']['home_dir']}/vm/{d1['name']}/{i}_disk2.img"
         # dsk3 = f"{d1['pod']['home_dir']}/vm/{d1['name']}/{i}_disk3.img"
-        dsk2 = f"{d1['pod']['home_dir']}/images/hdb.qcow2"
-        dsk3 = f"{d1['pod']['home_dir']}/images/hdc.qcow2"
+        # dsk2 = f"{d1['pod']['home_dir']}/{d1['images']['hdb']}"
+        # dsk3 = f"{d1['pod']['home_dir']}/{d1['images']['hdb']}"
+        dsk2  = d1['images']['hdb']
+        dsk3  = d1['images']['hdb']
+        
         if not d2['vm']:
             # if d1['vm'][i]['os'] == 'pa2':
             # 	d2['vm']={i : { 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2,  'install':path1, 'intf':{}}}
@@ -2034,11 +2047,14 @@ def create_lab_config(d1):
             if 'hd2' in d1['vm'][i].keys():
                 if 'hd3' in d1['vm'][i].keys():
                     print(f"vm ${i} has hd3")
-                    d2['vm']={i : { 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2,'disk3':dsk3,'install':path1, 'intf':{}}}
+                    # d2['vm']={i : { 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2,'disk3':dsk3,'install':path1, 'intf':{}}}
+                    d2['vm']={i : { 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2,'disk3':dsk3, 'intf':{}}}
                 else:
-                    d2['vm']={i : { 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2,'install':path1, 'intf':{}}}
+                    # d2['vm']={i : { 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2,'install':path1, 'intf':{}}}
+                    d2['vm']={i : { 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2, 'intf':{}}}
             else:
-                d2['vm']={i : { 'type': param1.vm_type[type], 'disk': dsk, 'install':path1, 'intf':{}}}
+                # d2['vm']={i : { 'type': param1.vm_type[type], 'disk': dsk, 'install':path1, 'intf':{}}}
+                d2['vm']={i : { 'type': param1.vm_type[type], 'disk': dsk, 'intf':{}}}
         else:
             # if d1['vm'][i]['os'] == 'pa2':
             # 	d2['vm'][i]={ 'type': param1.vm_type[type], 'disk': dsk, 'disk2': dsk2,'install':path1,'intf':{}}
@@ -2052,11 +2068,14 @@ def create_lab_config(d1):
             # 		d2['vm'][i]={ 'type': param1.vm_type[type], 'disk': dsk, 'install':path1,'intf':{}}
             if 'hd2' in d1['vm'][i].keys():
                 if 'hd3' in d1['vm'][i].keys():
-                    d2['vm'][i]={ 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2,'disk3':dsk3,'install':path1, 'intf':{}}
+                    # d2['vm'][i]={ 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2,'disk3':dsk3,'install':path1, 'intf':{}}
+                    d2['vm'][i]={ 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2,'disk3':dsk3,'intf':{}}
                 else:
-                    d2['vm'][i]={ 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2,'install':path1, 'intf':{}}
+                    # d2['vm'][i]={ 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2,'install':path1, 'intf':{}}
+                    d2['vm'][i]={ 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2,'intf':{}}
             else:
-                d2['vm'][i]={ 'type': param1.vm_type[type], 'disk': dsk, 'install':path1,'intf':{}}
+                # d2['vm'][i]={ 'type': param1.vm_type[type], 'disk': dsk, 'install':path1,'intf':{}}
+                d2['vm'][i]={ 'type': param1.vm_type[type], 'disk': dsk,'intf':{}}
         intf_list={}
         if 'efi' in d1['vm'][i].keys():
             if d1['vm'][i]['efi'] == 'yes' or d1['vm'][i]['efi']:

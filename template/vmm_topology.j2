@@ -24,7 +24,7 @@ config "{{name}}" {
     VMX_CHASSIS_START() 
         VMX_RE_START({{ v }}_re,0)
             VMX_RE_INSTANCE({{ v }}_re0, {{ vm[v].disk }}_disk, VMX_RE_I2CID,0)
-            install "{{vm[v]['install'] }}" "/root/junos.base.conf";
+            {# install "{{vm[v]['install'] }}" "/root/junos.base.conf"; #}
         VMX_RE_END
         VMX_MPC_START({{ v }}_MP,0)
             VMX_MPC_INSTANCE({{ v }}_MPC, {{ vm[v].disk }}_disk, VMX_MPC_I2CID, 0)
