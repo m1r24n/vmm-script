@@ -1,0 +1,81 @@
+nodes:
+  pe1:
+    interfaces:
+    - name: ge-0/0/0
+    - name: ge-0/0/1
+    - name: ge-0/0/2
+      access: yes
+    - name: ge-0/0/3
+      access: yes
+    - name: ge-0/0/4
+      access: yes
+  pe2:
+    interfaces:
+    - name: ge-0/0/0
+    - name: ge-0/0/1
+    - name: ge-0/0/2
+      access: yes
+    - name: ge-0/0/3
+      access: yes
+    - name: ge-0/0/4
+      access: yes
+  pe3:
+    interfaces:
+    - name: ge-0/0/0
+    - name: ge-0/0/1
+    - name: ge-0/0/2
+      access: yes
+    - name: ge-0/0/3
+      access: yes
+    - name: ge-0/0/4
+      access: yes
+  pe4:
+    interfaces:
+    - name: ge-0/0/0
+    - name: ge-0/0/1
+    - name: ge-0/0/2
+      access: yes
+    - name: ge-0/0/3
+      access: yes
+    - name: ge-0/0/4
+      access: yes
+  pe5:
+    interfaces:
+    - name: ge-0/0/1
+    - name: ge-0/0/0
+      access: yes
+  p1:
+    interfaces:
+    - name: ge-0/0/0
+    - name: ge-0/0/1
+    - name: ge-0/0/2
+    - name: ge-0/0/3
+  p2:
+    interfaces:
+    - name: ge-0/0/0
+    - name: ge-0/0/1
+    - name: ge-0/0/2
+    - name: ge-0/0/3
+    - name: ge-0/0/4
+  p3:
+    interfaces:
+    - name: ge-0/0/0
+    - name: ge-0/0/1
+    - name: ge-0/0/2
+    - name: ge-0/0/3
+  p4:
+    interfaces:
+    - name: ge-0/0/0
+    - name: ge-0/0/1
+    - name: ge-0/0/2
+    - name: ge-0/0/3
+    - name: ge-0/0/4
+  p5:
+    interfaces:
+    - name: ge-0/0/0
+    - name: ge-0/0/1
+    - name: ge-0/0/2
+    - name: ge-0/0/3
+    - name: ge-0/0/4
+
+

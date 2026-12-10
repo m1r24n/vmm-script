@@ -22,7 +22,9 @@ if config1:
 			print('stop topology on vmm')
 			lib4.stop(d1)
 		elif config1['cmd'] == 'set_gw':
-			lib4.set_gw_v3(d1)
+			lib4.set_gw_v3(d1,1)
+		elif config1['cmd'] == 'set_gw_only':
+			lib4.set_gw_v3(d1,0)
 		elif config1['cmd'] == 'set_host':
 			lib4.set_host(d1,config1['vm'])
 		elif config1['cmd'] == 'ssh_config':
@@ -31,6 +33,11 @@ if config1:
 			lib4.rewrite_lab_yaml(d1)
 		elif config1['cmd'] in ['set_srx','set_vsrx']:
 			lib4.set_srx(d1)
+		elif config1['cmd'] == 'get_serial':
+			lib4.get_serial(d1)
+		elif config1['cmd'] == 'create_sql':
+			lib4.create_sql(d1)
+		
 		else:
 			print("wrong argument")
 	else:

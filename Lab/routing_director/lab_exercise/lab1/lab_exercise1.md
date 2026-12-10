@@ -25,7 +25,8 @@
 ## creating NIP (network implementation plan)
 1. Use script [get_sernum.sh](./get_sernum.sh) to get serial number of devices on the network. It will create a file data/nodes_sernum.yaml, with the list of devices and its serial number
 
-        ./get_sernum.sh
+        cd ansible
+        ansible-playbook get_sernum.yaml
 
 2. use script [create_NIP/create_nip.py]. This script requires two input files, sites_id.yaml and nodes_sernum.yaml, and the name of the NIP file
 

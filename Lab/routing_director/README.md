@@ -273,12 +273,16 @@ Screenshot recording for this can be found here [part1](https://asciinema.org/a/
        set deployment cluster nodes kubernetes 3 address 172.16.11.13
        set deployment cluster nodes kubernetes 4 address 172.16.11.14
        set deployment cluster ntp ntp-servers ntp.juniper.net
-       set deployment cluster common-services ingress ingress-vip 172.16.12.1
-       set deployment cluster applications active-assurance test-agent-gateway-vip 172.16.12.2
+       set deployment cluster common-services ingress ingress-vip 172.16.20.1
+       set deployment cluster applications active-assurance test-agent-gateway-vip 172.16.20.2
        set deployment cluster applications web-ui web-admin-user "irzan@hpe.com"   
        set deployment cluster applications web-ui web-admin-password "J4k4rt4#170845" 
-       set deployment cluster applications pathfinder pce-server pce-server-vip 172.16.12.3
+       set deployment cluster applications pathfinder pce-server pce-server-vip 172.16.20.3
        set deployment cluster install enable-l3-vip true
+       set deployment cluster applications routingbot install-routingbot true
+       set deployment cluster applications routingbot routingbot-crpd-vip 172.16.20.4
+       set deployment cluster applications routingbot routingbot-ipfix-vip 172.16.20.5
+       set deployment cluster applications aiops install-aiml true
        set deployment cluster common-services metallb metallb-bgp-peer peer-ip 172.16.11.254 peer-asn 65100 local-asn 65101 local-nodes 172.16.11.11
        set deployment cluster common-services metallb metallb-bgp-peer peer-ip 172.16.11.254 peer-asn 65100 local-asn 65101 local-nodes 172.16.11.12
        set deployment cluster common-services metallb metallb-bgp-peer peer-ip 172.16.11.254 peer-asn 65100 local-asn 65101 local-nodes 172.16.11.13  
@@ -376,10 +380,12 @@ Deployment RD with metallb using L3 VIP with BGP will fail.
 
 do the following to fix it.
 1. edit file /etc/kubernetes/po/metallb/metallb.yaml
+        vi /etc/kubernetes/po/metallb/metallb.yaml
+        
 2. look for entry for myASN and peerASN, and change the format from **int32** to **int64**
 3. Do the following 
    - kubectl apply -f /etc/kubernetes/po/metallb/metallb.yaml
-   - kubectl apply -f /etc/kubernetes/po/metallb/config.yaml
+   - kubectl apply -f /etc/kubernetes/po/metallb/config.yml
 4. if there is no error, then redeploy Routing director installation
 
 

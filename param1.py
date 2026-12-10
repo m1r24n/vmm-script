@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 home_dir='/vmm/data/user_disks/'
 kvm_dir='/disk2/vm/'
-pc_type=['gw','pctiny','pcsmall','pcmedium','pcbig','pcxbig','pchpv0','pchpv1','pchpv2','pchpv3','bridge','cpe','paagent','ssrc','ssrr','aos','aos_ztp']
+pc_type=['gw','pctiny','pcsmall','pcmedium','pcbig','pcxbig','pchpv0','pchpv1','pchpv2','pchpv3','rd','bridge','cpe','paagent','ssrc','ssrr','aos','aos_ztp']
 junos_template='junos.j2'
 junos_type=['vsrx','vmx','mx240','mx480','mx960','vjunos_switch','vjunos_router','vjunos_evolved','vjunos_evolvedBX']
 netdev_type=['vsrx','vmx','mx240','mx480','mx960','vjunos_switch','vjunos_router','vjunos_evolved','vjunos_evolvedBX','aos_cx','sonic', 'vnexus']
@@ -38,6 +38,8 @@ vm_type={
    'pchpv1': {'ncpus' : 8,'memory':32768,'setvar':'"+qemu_args" "-cpu host,+vmx"'},
    'pchpv2': {'ncpus' : 4,'memory':16384,'setvar':'"+qemu_args" "-cpu host,+vmx"'},
    'pchpv3': {'ncpus' : 8,'memory':65536,'setvar':'"+qemu_args" "-cpu host,+vmx"'},
+   'pchpv4': {'ncpus' : 18,'memory':36864,'setvar':'"+qemu_args" "-cpu host,+vmx"'},
+   'rd': {'ncpus' : 24,'memory': 49152,'setvar':'"+qemu_args" "-cpu host,+vmx"'},
    'pcxbig': {'ncpus' : 8,'memory':65536,'setvar':'"+qemu_args" "-cpu qemu64,+vmx"'},
    'vapp': {'ncpus' : 4,'memory':32768,'setvar':'"+qemu_args" "-cpu qemu64,+vmx"'},
    'vapp_s': {'ncpus' : 1,'memory':4096,'setvar':'"+qemu_args" "-cpu qemu64,+vmx"'},

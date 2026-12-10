@@ -209,8 +209,10 @@ def read_config(config):
         # 		if 'adpassword' not in d1['pod']: 
         # 			print("parameter adpassword is not defined on configuration ")
         # 			sys.exit()
-        if not d1['pod']['user']:
-            d1['pod']['user']=user_env
+
+        # if not d1['pod']['user']:
+        #     d1['pod']['user']=user_env
+
         # if vmmpassword_env:
         #     d1['pod']['vmmpassword'] = vmmpassword_env
         # if vmmsshkey_env:
@@ -1203,7 +1205,7 @@ def bin2quad(binvalue):
 # 	ssh.close()
 
 
-def set_gw_v3(d1):
+def set_gw_v3(d1,run_it):
     # this function work with kea-dhcp4-server
     print("Creating configuration for node GW")
     set_gw_param = get_dhcp_config(d1)
@@ -1215,11 +1217,6 @@ def set_gw_v3(d1):
     file1=param1.tmp_dir + 'kea-dhcp4.conf'
     with open(file1,"w") as f1:
         f1.write(kea4_json)
-    print("uploading kea-dhcp4.conf to gw")
-    ssh=connect_to_gw(d1)
-    sftp=ssh.open_sftp()
-    #ssh.exec_command("sudo rm  ~/kea-dhcp4.conf")
-    sftp.put(file1,'kea-dhcp4.conf')
     # sftp.close()
     with open(d1['template']['set_gw3']) as f1:
         t1=f1.read()
@@ -1227,25 +1224,31 @@ def set_gw_v3(d1):
     file1=param1.tmp_dir + 'set_gw.sh'
     with open(file1,"w") as f1:
         f1.write(set_gw_script)
-    print("uploading set_gw.sh to gw")
-    # ssh=connect_to_gw(d1)
-    ssh.exec_command("mkdir ~/tftp")
-    # sftp=ssh.open_sftp()
-    sftp.put(file1,'set_gw.sh')
-    sftp.close()
-    for i in d1['vm'].keys():
-        if d1['vm'][i]['type'] in ['vjunos_switch','vjunos_router','vjunos_evolved','vjunos_evolvedBX','aos_cx','sonic'] and d1['vm'][i]['ztp']:
-            src1 = f"{param1.tmp_dir}{i}.conf"
-            dst1 = f"tftp/{i}.conf"
-            sftp=ssh.open_sftp()
-            print(f"uploading file {src1} to {dst1}")
-            sftp.put(src1,dst1)
-            sftp.close()
-    print("Executing script on gw")
-    cmd1="bash ~/set_gw.sh"
-    stdin_, stdout_, stderr_ = ssh.exec_command(cmd1)
-    stdout_.channel.recv_exit_status()
-    ssh.close()
+    if run_it:
+        print("uploading kea-dhcp4.conf to gw")
+        ssh=connect_to_gw(d1)
+        sftp=ssh.open_sftp()
+        #ssh.exec_command("sudo rm  ~/kea-dhcp4.conf")
+        sftp.put(file1,'kea-dhcp4.conf')
+        print("uploading set_gw.sh to gw")
+        # ssh=connect_to_gw(d1)
+        ssh.exec_command("mkdir ~/tftp")
+        # sftp=ssh.open_sftp()
+        sftp.put(file1,'set_gw.sh')
+        sftp.close()
+        for i in d1['vm'].keys():
+            if d1['vm'][i]['type'] in ['vjunos_switch','vjunos_router','vjunos_evolved','vjunos_evolvedBX','aos_cx','sonic'] and d1['vm'][i]['ztp']:
+                src1 = f"{param1.tmp_dir}{i}.conf"
+                dst1 = f"tftp/{i}.conf"
+                sftp=ssh.open_sftp()
+                print(f"uploading file {src1} to {dst1}")
+                sftp.put(src1,dst1)
+                sftp.close()
+        print("Executing script on gw")
+        cmd1="bash ~/set_gw.sh"
+        stdin_, stdout_, stderr_ = ssh.exec_command(cmd1)
+        stdout_.channel.recv_exit_status()
+        ssh.close()
 
 def set_gw_v2(d1):
     # this function work with kea-dhcp4-server
@@ -1524,10 +1527,12 @@ def set_srx(d1,vmm_key=""):
     with open(file1) as f1:
         d2=f1.read()
     d3=yaml.load(d2,Loader=yaml.FullLoader)
+    tid = d3['tid']
     print(d3['vm'].keys())
     for i in list_srx:
-        host1,port1 = d3['vm'][i]['serial_port'].split(':')
-        serial_cmd[i]=f"telnet {host1} {port1}"
+        # host1,port1 = d3['vm'][i]['serial_port'].split(':')
+        # serial_cmd[i]=f"telnet {host1} {port1}"
+        serial_cmd[i]=f"vmm-api -tid {tid} serial -t {i}"
     my_hash = md5_crypt.hash(d1['junos_login']['password'])
     for i in list_srx:
         print(f"set initial configuration for vSRX {i}")
@@ -1716,12 +1721,17 @@ def get_serial(d1):
     with open(file1) as f1:
         d2 = f1.read()
     d3=yaml.load(d2,Loader=yaml.FullLoader)
-    alias_list = []
+    alias_list1 = []
+    alias_list2=[]
+    tid = d3['tid']
     for i in d3['vm'].keys():
         telnet_host,telnet_port = d3['vm'][i]['serial_port'].split(":")
-        alias_list.append(f"alias {i}=\"telnet {telnet_host} {telnet_port}\"")
+        alias_list1.append(f"alias {i}=\"telnet {telnet_host} {telnet_port}\"")
+        alias_list2.append(f"alias {i}=\"vmm-api -tid {tid} serial -t {i}\"")
     with open(param1.tmp_dir+f"serial_port_{d1['name']}.sh","w") as f1:
-        f1.write("\n".join(alias_list))
+        f1.write("\n".join(alias_list1))
+    with open(param1.tmp_dir+f"serial_port_vmm_api_{d1['name']}.sh","w") as f1:
+        f1.write("\n".join(alias_list2))
 
 
 def get_serial_vm(d1,i):
@@ -2000,6 +2010,7 @@ def create_lab_config(d1):
     for i in d1['vm'].keys():
         if d1['vm'][i]['os'] not in os_list:
             os_list.append(d1['vm'][i]['os'])
+    # print(f"os_list {os_list}")
     #print(d1['images'].keys())
     image_list=d1['images'].keys()
     disk={}
@@ -2019,6 +2030,7 @@ def create_lab_config(d1):
     d2['bridge']=list_of_bridge(d1)
     d2['vm']={}
     for i in d1['vm'].keys():
+        # print(f"value if i {i}")
         type = d1['vm'][i]['type']
         dsk = d1['vm'][i]['os']
         #print(f"type {type}, disk {disk[dsk]}")
@@ -2029,8 +2041,7 @@ def create_lab_config(d1):
         # dsk3 = f"{d1['pod']['home_dir']}/vm/{d1['name']}/{i}_disk3.img"
         # dsk2 = f"{d1['pod']['home_dir']}/{d1['images']['hdb']}"
         # dsk3 = f"{d1['pod']['home_dir']}/{d1['images']['hdb']}"
-        dsk2  = d1['images']['hdb']
-        dsk3  = d1['images']['hdb']
+        
         
         if not d2['vm']:
             # if d1['vm'][i]['os'] == 'pa2':
@@ -2045,8 +2056,10 @@ def create_lab_config(d1):
             # 	else:
             # 		d2['vm']={i : { 'type': param1.vm_type[type], 'disk': dsk, 'install':path1, 'intf':{}}}
             if 'hd2' in d1['vm'][i].keys():
+                dsk2  = d1['images']['hdb']
                 if 'hd3' in d1['vm'][i].keys():
                     print(f"vm ${i} has hd3")
+                    dsk3  = d1['images']['hdb']
                     # d2['vm']={i : { 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2,'disk3':dsk3,'install':path1, 'intf':{}}}
                     d2['vm']={i : { 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2,'disk3':dsk3, 'intf':{}}}
                 else:
@@ -2067,7 +2080,9 @@ def create_lab_config(d1):
             # 	else:
             # 		d2['vm'][i]={ 'type': param1.vm_type[type], 'disk': dsk, 'install':path1,'intf':{}}
             if 'hd2' in d1['vm'][i].keys():
+                dsk2  = d1['images']['hdb']
                 if 'hd3' in d1['vm'][i].keys():
+                    dsk3  = d1['images']['hdb']
                     # d2['vm'][i]={ 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2,'disk3':dsk3,'install':path1, 'intf':{}}
                     d2['vm'][i]={ 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2,'disk3':dsk3,'intf':{}}
                 else:
@@ -2093,6 +2108,7 @@ def create_lab_config(d1):
         # print(i)
         # pprint.pprint(d1['vm'][i]['interfaces'])
         for j in  d1['vm'][i]['interfaces'].keys():
+            # print(f"vm {i} interface {j}")
             #print(f"interface {j}")
             # if d1['vm'][i]['type'] in param1.pc_type:
             # 	intf_t1 = f"em{k}"
@@ -2104,8 +2120,8 @@ def create_lab_config(d1):
             # 	intf_list={intf_t1 : d1['vm'][i]['interfaces'][j]['bridge'] }
             # else:
             # 	intf_list[intf_t1]= d1['vm'][i]['interfaces'][j]['bridge']
-            
             if j not in ["lo","lo0"]:
+                # print(f"vm {i} interface {j}")
                 if d1['vm'][i]['type'] in ['aos_cx','sonic']:
                     # if d1['vm'][i]['type'] =='sonic':
                     # 	print(f"{i} interface {j} bridge {d1['vm'][i]['interfaces'][j]['bridge']}")
@@ -2115,6 +2131,8 @@ def create_lab_config(d1):
                         intf1 = j.replace("em","vio")
                 elif d1['vm'][i]['type'] in param1.pc_type:
                     intf1 = j
+                    # print(f"vm {i} interface {intf1}")
+                    # print(f"vm {i} interface {j}")
                 elif d1['vm'][i]['type'] in param1.junos_type:
                     if d1['vm'][i]['type'] in ['vmx','mx240','mx480','mx960']:
                         if j == 'mgmt':
@@ -2237,7 +2255,7 @@ def write_ssh_config(d1):
                         }
     user = get_ssh_user(d1,'gw')
     data1={
-        'user' : d1['pod']['user'],
+        # 'user' : d1['pod']['user'],
         'ssh_key_host': d1['name'],
         'gw': {'ip': gw_ip, 'user':user },
         'node': node
@@ -3336,4 +3354,84 @@ def check_arg_lxc(argv):
     d1['cmd']=cmd1
     return d1
 
+def create_sql(d1):
+    source = f"tmp/lab_{d1['name']}.yaml"
+    print(f"filename {source}")
+    with open(source) as f1:
+        l0 = f1.read()
+        l1 = yaml.load(l0, Loader=yaml.FullLoader)
+    l2 = {}
+    for i in l1['vm'].keys():
+        if i != 'gw':
+            ip_address = None
+            l2[i] = l1['vm'][i]
+            if 'em0' in d1['vm'][i]['interfaces'].keys():
+                if 'family' in d1['vm'][i]['interfaces']['em0'].keys():
+                    if 'inet' in d1['vm'][i]['interfaces']['em0']['family'].keys():
+                        ip_address = d1['vm'][i]['interfaces']['em0']['family']['inet'].split('/')[0]
+            elif 'mgmt' in d1['vm'][i]['interfaces'].keys():
+                if 'family' in d1['vm'][i]['interfaces']['mgmt'].keys():
+                    if 'inet' in d1['vm'][i]['interfaces']['mgmt']['family'].keys():
+                        ip_address = d1['vm'][i]['interfaces']['mgmt']['family']['inet'].split('/')[0]
+            if ip_address:
+                l2[i]['ip_address'] = ip_address
+    # pprint.pprint(l2)
+    connection_id = 1
+    connection_list = []
+    for i in l2.keys():
+        if 'serial_port' in l2[i].keys():
+            connection_list.append([connection_id, i, 'telnet', l2[i]['serial_port']])
+            connection_id += 1
+        if 'ip_address' in l2[i].keys():
+            connection_list.append([connection_id, i, 'ssh', f"{l2[i]['ip_address']}:22"])
+            connection_id += 1
+        if 'vga_display' in l2[i].keys():
+            connection_list.append([connection_id, i, 'vnc', l2[i]['vga_display']])
+            connection_id += 1
+    # pprint.pprint(connection_list)
+    sql_statements ="""
+insert into guacamole_connection_group (connection_group_name) values ('console');
+insert into guacamole_connection_group (connection_group_name) values ('vnc');
+insert into guacamole_connection_group (connection_group_name) values ('ssh');
+insert into guacamole_connection_group_permission (entity_id,  connection_group_id, permission) values (1,1,'READ');
+insert into guacamole_connection_group_permission (entity_id,  connection_group_id, permission) values (1,1,'UPDATE');
+insert into guacamole_connection_group_permission (entity_id,  connection_group_id, permission) values (1,1,'DELETE');
+insert into guacamole_connection_group_permission (entity_id,  connection_group_id, permission) values (1,1,'ADMINISTER');
+insert into guacamole_connection_group_permission (entity_id,  connection_group_id, permission) values (1,2,'READ');
+insert into guacamole_connection_group_permission (entity_id,  connection_group_id, permission) values (1,2,'UPDATE');
+insert into guacamole_connection_group_permission (entity_id,  connection_group_id, permission) values (1,2,'DELETE');
+insert into guacamole_connection_group_permission (entity_id,  connection_group_id, permission) values (1,2,'ADMINISTER');
+insert into guacamole_connection_group_permission (entity_id,  connection_group_id, permission) values (1,3,'READ');
+insert into guacamole_connection_group_permission (entity_id,  connection_group_id, permission) values (1,3,'UPDATE');
+insert into guacamole_connection_group_permission (entity_id,  connection_group_id, permission) values (1,3,'DELETE');
+insert into guacamole_connection_group_permission (entity_id,  connection_group_id, permission) values (1,3,'ADMINISTER');
+"""
+    for i in connection_list:
+        if i[2] == 'telnet':
+            sql_statements += f"insert into guacamole_connection (connection_id, connection_name, parent_id,protocol) values({i[0]},'{i[1]}',1,'telnet');\n"
+        elif i[2] == 'vnc':
+            sql_statements += f"insert into guacamole_connection (connection_id, connection_name, parent_id,protocol) values({i[0]},'{i[1]}',2,'vnc');\n"
+        elif i[2] == 'ssh':
+            sql_statements += f"insert into guacamole_connection (connection_id, connection_name, parent_id,protocol) values({i[0]},'{i[1]}',3,'ssh');\n"
+    for i in connection_list:
+        sql_statements += f"insert into guacamole_connection_permission (entity_id,  connection_id, permission) values (1,{i[0]},'READ');\n"
+        sql_statements += f"insert into guacamole_connection_permission (entity_id,  connection_id, permission) values (1,{i[0]},'UPDATE');\n"
+        sql_statements += f"insert into guacamole_connection_permission (entity_id,  connection_id, permission) values (1,{i[0]},'DELETE');\n"
+        sql_statements += f"insert into guacamole_connection_permission (entity_id,  connection_id, permission) values (1,{i[0]},'ADMINISTER');\n"
+
+    for i in connection_list:
+        hostname = i[3].split(':')[0]
+        port = i[3].split(':')[1]
+        sql_statements += f"insert into guacamole_connection_parameter (connection_id, parameter_name, parameter_value) values ({i[0]},'hostname','{hostname}');\n"
+        sql_statements += f"insert into guacamole_connection_parameter (connection_id, parameter_name, parameter_value) values ({i[0]},'port','{port}');\n"
+        if i[2] == 'ssh':
+            login = d1['junos_login']['login']
+            password = d1['junos_login']['password']
+            sql_statements += f"insert into guacamole_connection_parameter (connection_id, parameter_name, parameter_value) values ({i[0]},'username','{login}');\n"
+            sql_statements += f"insert into guacamole_connection_parameter (connection_id, parameter_name, parameter_value) values ({i[0]},'password','{password}');\n"
+    with open("tmp/guacamole.sql","w") as f1:
+        f1.write(sql_statements)
+    print("create file tmp/guacamole.sql")
+    # pprint.pprint(connection_list)
+    # print(sql_statements)
 

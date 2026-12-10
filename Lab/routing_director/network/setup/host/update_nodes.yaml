@@ -143,19 +143,19 @@
       ansible.builtin.file:
         path: /home/ubuntu/install_crpd.sh
         mode: '0777'
-- name: install software into node gw
-  hosts: 
-  - gw
-  become: yes
-  vars:
-    user: ubuntu
-  tasks:
-    - name: install wireguard, novnc and websockify
-      ansible.builtin.apt:
-        pkg:
-        - wireguard-tools
-        - novnc
-        - websockify
+# - name: install software into node gw
+#   hosts: 
+#   - gw
+#   become: yes
+#   vars:
+#     user: ubuntu
+#   tasks:
+#     - name: install wireguard, novnc and websockify
+#       ansible.builtin.apt:
+#         pkg:
+#         - wireguard-tools
+#         - novnc
+#         - websockify
 - name: reboot node crpd and client
   hosts: 
   - crpd
@@ -176,14 +176,14 @@
     - name: Unconditionally reboot node bridges
       ansible.builtin.reboot:
         msg: "Rebooting machine in 5 seconds"
-- name: reboot node gw
-  hosts: 
-  - gw
-  become: yes
-  vars:
-    user: ubuntu
-  tasks:
-    - name: Unconditionally reboot node GW
-      ansible.builtin.reboot:
-        msg: "Rebooting machine in 5 seconds"
+# - name: reboot node gw
+#   hosts: 
+#   - gw
+#   become: yes
+#   vars:
+#     user: ubuntu
+#   tasks:
+#     - name: Unconditionally reboot node GW
+#       ansible.builtin.reboot:
+#         msg: "Rebooting machine in 5 seconds"
 

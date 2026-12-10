@@ -2,7 +2,7 @@
 name: dclab7
 pod: 
   type: cloud
-  vmmserver: q-pod32-vmm.englab.juniper.net
+  # vmmserver: q-pod32-vmm.englab.juniper.net
   # q-pod13 : dclab1
   # q-pod21 : dclab2
   # q-pod22 : dclab3
@@ -11,7 +11,7 @@ pod:
   # q-pod26 : dclab6
   # q-pod32 : dclab7 
   user: irzan
-  home_dir : /vmm/data/user_disks/irzan
+  # home_dir : /vmm/data/user_disks/irzan
   dns: 172.16.62.254
 images:
   gw: images/gw3.qcow2

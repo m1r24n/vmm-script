@@ -1,33 +1,16 @@
 ---
-name: topo2
+name: topo1
 pod: 
-  type: vmm
-  vmmserver: q-pod23-vmm.englab.juniper.net
-  user: irzan
-  #vmmpassword: AnaMabokCoy
-  home_dir : /vmm/data/user_disks/irzan
+  type: cloud
+  dns: 172.16.11.254
 images:
-  gw: images/gw.qcow2
-  ubuntu: images/ubuntu24.04.qcow2
-  bridge: images/bridge.qcow2
-  vjunos_router: images/vJunos-router-25.2R1.9.qcow2
-  vjunos_evolved: images/vJunosEvolved-25.2R1.8-EVO.qcow2
-  vjunos_evolvedBX: images/vJunosEvolved-25.2R1.8-EVO.qcow2
+  gw: /vmm/data/user_disks/mochammad.irzan/vmm-images/unix/gw3.qcow2
+  vjunos_router: /vmm/data/user_disks/mochammad.irzan/images/vJunos-router-26.2R1.7.qcow2
+  ubuntu: /vmm/data/user_disks/mochammad.irzan/vmm-images/unix/ubuntu2604.qcow2
+  desktop: /vmm/data/user_disks/mochammad.irzan/images/desktop.qcow2
 junos_login:
   login: admin
   password: pass01
-#pcep_server: 172.16.12.3
-#isis_dm: true
-#paragon_ingest: 172.16.12.1
-# snmp: 
-#   server: 172.16.255.4
-#   ro_community: public
-# wg:
-#   prefix_allowed:
-#   - 172.16.11.0/24 
-#   - 172.16.10.0/24
-#   - 172.16.12.0/24 
-#   - 10.100.255.0/24
 fabric:
   subnet: 10.100.0.0/24
   topology:
@@ -49,10 +32,11 @@ fabric:
   # SNMP trap: 172.16.255.4
   # Netflow : 172.16.255.5
   # PCE serveR: 172.16.255.6
-    - [ 0x17, r1, ge-0/0/1, r2, et-0/0/1 ]
-    - [ 0x17, r1, ge-0/0/2, r4, et-0/0/1 ]
-    - [ 0x17, r3, ge-0/0/1, r2, et-0/0/2 ]
-    - [ 0x17, r3, ge-0/0/1, r4, et-0/0/2 ]
+    - [ 0x17, r1, ge-0/0/1, r2, ge-0/0/1 ]
+    - [ 0x17, r1, ge-0/0/2, r4, ge-0/0/1 ]
+    - [ 0x17, r3, ge-0/0/1, r2, ge-0/0/2 ]
+    - [ 0x17, r3, ge-0/0/1, r4, ge-0/0/2 ]
+  # the next one
 vm:
   gw:
     type: gw
@@ -83,7 +67,7 @@ vm:
         bridge: r1ge0
         mtu: 9000
   r2:
-    type: vjunos_evolved
+    type: vjunos_router
     interfaces:
       mgmt: 
         bridge: mgmt
@@ -97,7 +81,7 @@ vm:
           inet6: fc00:dead:beef:ffff::2/128
         protocol:
           isis: passive
-      et-0/0/0:
+      ge-0/0/0:
         bridge: r2et0
         mtu: 9000
   r3:
@@ -115,11 +99,11 @@ vm:
           inet6: fc00:dead:beef:ffff::3/128
         protocol:
           isis: passive
-      et-0/0/0:
+      ge-0/0/0:
         bridge: r3et0
         mtu: 9000
   r4:
-    type: vjunos_evolved
+    type: vjunos_router
     interfaces:
       mgmt: 
         bridge: mgmt
@@ -133,7 +117,7 @@ vm:
           inet6: fc00:dead:beef:ffff::4/128
         protocol:
           isis: passive
-      et-0/0/0:
+      ge-0/0/0:
         bridge: r4et0
         mtu: 9000
   client1:
@@ -152,4 +136,18 @@ vm:
         bridge: r3ge0
       em4: 
         bridge: r4et0
+  desktop1:
+    type: pcsmall
+    os: desktop
+    vnc: yes
+    interfaces:
+      em0: 
+        bridge: r1ge0
+  desktop3:
+    type: pcsmall
+    os: desktop
+    vnc: yes
+    interfaces:
+      em0: 
+        bridge: r3ge0
 

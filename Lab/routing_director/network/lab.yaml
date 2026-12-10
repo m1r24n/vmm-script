@@ -7,15 +7,13 @@ pod:
   #vmmserver: q-pod32-vmm.englab.juniper.net
   user: irzan
   # adpassword: ThisIsAnaMabokCoy
-  home_dir : /vmm/data/user_disks/irzan
-  dns: 172.16.11.11
+  # home_dir : /vmm/data/user_disks/irzan
+  dns: 172.16.10.254
 images:
-  gw: images/gw3.qcow2
-  ubuntu: images/ubuntu24.04.qcow2
-  #ubuntu: images/ubuntu26.04v2.qcow2
-  bridge: images/bridge.qcow2
-  # vjunos_router: images/vJunos-router-25.4R1.11.qcow2
-  vjunos_router: images/vJunos-router-26.2R1.7.qcow2
+  ubuntu: /vmm/data/user_disks/mochammad.irzan/vmm-images/unix/ubuntu2604.qcow2
+  bridge: /vmm/data/user_disks/mochammad.irzan/vmm-images/unix/bridge.qcow2
+  vjunos_router: /vmm/data/user_disks/mochammad.irzan/images/vJunos-router-26.2R1.7.qcow2
+  gw: /vmm/data/user_disks/mochammad.irzan/vmm-images/unix/gw3.qcow2
 junos_login:
   login: admin
   password: pass01
@@ -63,10 +61,10 @@ fabric:
 #   # bit 5 : rsvp
 #   # bit 6 : ldp
 #   # bit 7 : delay_measurement_rpm
-wg:
-  prefix_allowed:
-  - 10.100.255.0/24
-  - 172.16.10.0/24
+# wg:
+#   prefix_allowed:
+#   - 10.100.255.0/24
+#   - 172.16.10.0/24
 vm:
   gw:
     type: gw

@@ -1,3 +1,3 @@
 #!/usr/bin/env bash
-export ORG_ID=b383f0f0-bd0d-4d5f-aa6f-928a7d86b857
-export ORG_NAME=vmm
+export ORG_ID=92d059ea-94f7-4e03-b3da-53b33a29406b
+export ORG_NAME=lab1

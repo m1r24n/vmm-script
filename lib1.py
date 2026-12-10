@@ -2181,7 +2181,8 @@ def rewrite_lab_yaml(d1):
     write_lab_yaml(d1,tid)
 
 def vmm_cloud_auth(d1):
-    pass
+    pass 
+    # this is the comment
 
 def write_lab_yaml(d1,tid):
     print(f"write lab_{d1['name']}.yaml for tid {tid}")
@@ -3692,5 +3693,6 @@ def check_arg_lxc(argv):
         exit(1)
     d1['cmd']=cmd1
     return d1
+
 
 

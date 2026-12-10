@@ -1,0 +1,688 @@
+{
+  "infrastructure_ntw": {
+    "default_interface_profiles": [
+      "IP1"
+    ],
+    "default_node_profiles": [
+      "DP1"
+    ],
+    "default_port_profiles": [
+      "PP1"
+    ],
+    "interface_profiles": {
+      "interface_profile": [
+        {
+          "name": "IP1",
+          "templates": []
+        }
+      ]
+    },
+    "node_profiles": {
+      "node_profile": [
+        {
+          "analytics": {
+            "traffic_engineering": {}
+          },
+          "ipv6_tunneling": {
+            "enabled": false
+          },
+          "labels": [],
+          "name": "DP1",
+          "per_flow_load_balancing": {
+            "enabled": false
+          },
+          "templates": [],
+          "trust": {
+            "enabled": true
+          }
+        }
+      ]
+    },
+    "port_profiles": {
+      "port_profile": [
+        {
+          "name": "PP1"
+        }
+      ]
+    },
+    "labels": {
+      "label": []
+    },
+    "network_nodes": {
+      "network_node": [
+        {
+          "installation": {
+            "duration": 5
+          },
+          "interfaces": {
+            "port": [
+              {
+                "name": "ge-0/0/0"
+              },
+              {
+                "name": "ge-0/0/1"
+              },
+              {
+                "name": "ge-0/0/2",
+                "access_parameters": {
+                  "ces": [
+                    {
+                      "name": "ge-0/0/2",
+                      "tag_type": "dot1q",
+                      "vlans": {
+                        "size": 4094,
+                        "start": 1
+                      }
+                    }
+                  ],
+                  "units": [
+                    {
+                      "name": "default",
+                      "size": 4094,
+                      "start": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "ge-0/0/3",
+                "access_parameters": {
+                  "ces": [
+                    {
+                      "name": "ge-0/0/3",
+                      "tag_type": "dot1q",
+                      "vlans": {
+                        "size": 4094,
+                        "start": 1
+                      }
+                    }
+                  ],
+                  "units": [
+                    {
+                      "name": "default",
+                      "size": 4094,
+                      "start": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "ge-0/0/4",
+                "access_parameters": {
+                  "ces": [
+                    {
+                      "name": "ge-0/0/4",
+                      "tag_type": "dot1q",
+                      "vlans": {
+                        "size": 4094,
+                        "start": 1
+                      }
+                    }
+                  ],
+                  "units": [
+                    {
+                      "name": "default",
+                      "size": 4094,
+                      "start": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "model": "vMX",
+          "name": "pe1",
+          "node_type": "paper-node",
+          "profiles": [],
+          "serial": "VM6AEF5A228F",
+          "site_id": "c6209dfd-9bf5-4211-8806-93a376bdaf87",
+          "vendor": "Juniper Networks",
+          "placement_resource": {
+            "bandwidth": 12000,
+            "mac_addrs": 10000,
+            "routes": 100000,
+            "irbs": {
+              "size": 1000,
+              "start": 1
+            }
+          }
+        },
+        {
+          "installation": {
+            "duration": 5
+          },
+          "interfaces": {
+            "port": [
+              {
+                "name": "ge-0/0/0"
+              },
+              {
+                "name": "ge-0/0/1"
+              },
+              {
+                "name": "ge-0/0/2",
+                "access_parameters": {
+                  "ces": [
+                    {
+                      "name": "ge-0/0/2",
+                      "tag_type": "dot1q",
+                      "vlans": {
+                        "size": 4094,
+                        "start": 1
+                      }
+                    }
+                  ],
+                  "units": [
+                    {
+                      "name": "default",
+                      "size": 4094,
+                      "start": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "ge-0/0/3",
+                "access_parameters": {
+                  "ces": [
+                    {
+                      "name": "ge-0/0/3",
+                      "tag_type": "dot1q",
+                      "vlans": {
+                        "size": 4094,
+                        "start": 1
+                      }
+                    }
+                  ],
+                  "units": [
+                    {
+                      "name": "default",
+                      "size": 4094,
+                      "start": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "ge-0/0/4",
+                "access_parameters": {
+                  "ces": [
+                    {
+                      "name": "ge-0/0/4",
+                      "tag_type": "dot1q",
+                      "vlans": {
+                        "size": 4094,
+                        "start": 1
+                      }
+                    }
+                  ],
+                  "units": [
+                    {
+                      "name": "default",
+                      "size": 4094,
+                      "start": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "model": "vMX",
+          "name": "pe2",
+          "node_type": "paper-node",
+          "profiles": [],
+          "serial": "VM6AEF5A2328",
+          "site_id": "17dd613b-a0bc-4c49-a7cf-27b2d6795132",
+          "vendor": "Juniper Networks",
+          "placement_resource": {
+            "bandwidth": 12000,
+            "mac_addrs": 10000,
+            "routes": 100000,
+            "irbs": {
+              "size": 1000,
+              "start": 1
+            }
+          }
+        },
+        {
+          "installation": {
+            "duration": 5
+          },
+          "interfaces": {
+            "port": [
+              {
+                "name": "ge-0/0/0"
+              },
+              {
+                "name": "ge-0/0/1"
+              },
+              {
+                "name": "ge-0/0/2",
+                "access_parameters": {
+                  "ces": [
+                    {
+                      "name": "ge-0/0/2",
+                      "tag_type": "dot1q",
+                      "vlans": {
+                        "size": 4094,
+                        "start": 1
+                      }
+                    }
+                  ],
+                  "units": [
+                    {
+                      "name": "default",
+                      "size": 4094,
+                      "start": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "ge-0/0/3",
+                "access_parameters": {
+                  "ces": [
+                    {
+                      "name": "ge-0/0/3",
+                      "tag_type": "dot1q",
+                      "vlans": {
+                        "size": 4094,
+                        "start": 1
+                      }
+                    }
+                  ],
+                  "units": [
+                    {
+                      "name": "default",
+                      "size": 4094,
+                      "start": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "ge-0/0/4",
+                "access_parameters": {
+                  "ces": [
+                    {
+                      "name": "ge-0/0/4",
+                      "tag_type": "dot1q",
+                      "vlans": {
+                        "size": 4094,
+                        "start": 1
+                      }
+                    }
+                  ],
+                  "units": [
+                    {
+                      "name": "default",
+                      "size": 4094,
+                      "start": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "model": "vMX",
+          "name": "pe3",
+          "node_type": "paper-node",
+          "profiles": [],
+          "serial": "VM6AEF5A2975",
+          "site_id": "43bc42a6-9ee4-45dd-bb6a-974f91cf7132",
+          "vendor": "Juniper Networks",
+          "placement_resource": {
+            "bandwidth": 12000,
+            "mac_addrs": 10000,
+            "routes": 100000,
+            "irbs": {
+              "size": 1000,
+              "start": 1
+            }
+          }
+        },
+        {
+          "installation": {
+            "duration": 5
+          },
+          "interfaces": {
+            "port": [
+              {
+                "name": "ge-0/0/0"
+              },
+              {
+                "name": "ge-0/0/1"
+              },
+              {
+                "name": "ge-0/0/2",
+                "access_parameters": {
+                  "ces": [
+                    {
+                      "name": "ge-0/0/2",
+                      "tag_type": "dot1q",
+                      "vlans": {
+                        "size": 4094,
+                        "start": 1
+                      }
+                    }
+                  ],
+                  "units": [
+                    {
+                      "name": "default",
+                      "size": 4094,
+                      "start": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "ge-0/0/3",
+                "access_parameters": {
+                  "ces": [
+                    {
+                      "name": "ge-0/0/3",
+                      "tag_type": "dot1q",
+                      "vlans": {
+                        "size": 4094,
+                        "start": 1
+                      }
+                    }
+                  ],
+                  "units": [
+                    {
+                      "name": "default",
+                      "size": 4094,
+                      "start": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "ge-0/0/4",
+                "access_parameters": {
+                  "ces": [
+                    {
+                      "name": "ge-0/0/4",
+                      "tag_type": "dot1q",
+                      "vlans": {
+                        "size": 4094,
+                        "start": 1
+                      }
+                    }
+                  ],
+                  "units": [
+                    {
+                      "name": "default",
+                      "size": 4094,
+                      "start": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "model": "vMX",
+          "name": "pe4",
+          "node_type": "paper-node",
+          "profiles": [],
+          "serial": "VM6AEF5A257F",
+          "site_id": "1355030b-5bbf-4e2d-94c7-73ab53c27dbe",
+          "vendor": "Juniper Networks",
+          "placement_resource": {
+            "bandwidth": 12000,
+            "mac_addrs": 10000,
+            "routes": 100000,
+            "irbs": {
+              "size": 1000,
+              "start": 1
+            }
+          }
+        },
+        {
+          "installation": {
+            "duration": 5
+          },
+          "interfaces": {
+            "port": [
+              {
+                "name": "ge-0/0/1"
+              },
+              {
+                "name": "ge-0/0/0",
+                "access_parameters": {
+                  "ces": [
+                    {
+                      "name": "ge-0/0/0",
+                      "tag_type": "dot1q",
+                      "vlans": {
+                        "size": 4094,
+                        "start": 1
+                      }
+                    }
+                  ],
+                  "units": [
+                    {
+                      "name": "default",
+                      "size": 4094,
+                      "start": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "model": "vMX",
+          "name": "pe5",
+          "node_type": "paper-node",
+          "profiles": [],
+          "serial": "VM6AEF5A2369",
+          "site_id": "ac99a072-239a-45e4-a378-29187a1a2203",
+          "vendor": "Juniper Networks",
+          "placement_resource": {
+            "bandwidth": 12000,
+            "mac_addrs": 10000,
+            "routes": 100000,
+            "irbs": {
+              "size": 1000,
+              "start": 1
+            }
+          }
+        },
+        {
+          "installation": {
+            "duration": 5
+          },
+          "interfaces": {
+            "port": [
+              {
+                "name": "ge-0/0/0"
+              },
+              {
+                "name": "ge-0/0/1"
+              },
+              {
+                "name": "ge-0/0/2"
+              },
+              {
+                "name": "ge-0/0/3"
+              }
+            ]
+          },
+          "model": "vMX",
+          "name": "p1",
+          "node_type": "paper-node",
+          "profiles": [],
+          "serial": "VM6AEF5A258E",
+          "site_id": "a16ff1da-e92e-419e-9c39-39cc27a1d4d2",
+          "vendor": "Juniper Networks",
+          "placement_resource": {
+            "bandwidth": 12000,
+            "mac_addrs": 10000,
+            "routes": 100000,
+            "irbs": {
+              "size": 1000,
+              "start": 1
+            }
+          }
+        },
+        {
+          "installation": {
+            "duration": 5
+          },
+          "interfaces": {
+            "port": [
+              {
+                "name": "ge-0/0/0"
+              },
+              {
+                "name": "ge-0/0/1"
+              },
+              {
+                "name": "ge-0/0/2"
+              },
+              {
+                "name": "ge-0/0/3"
+              },
+              {
+                "name": "ge-0/0/4"
+              }
+            ]
+          },
+          "model": "vMX",
+          "name": "p2",
+          "node_type": "paper-node",
+          "profiles": [],
+          "serial": "VM6AEF5A251D",
+          "site_id": "6c56f046-cb8d-420e-8250-ded915e58527",
+          "vendor": "Juniper Networks",
+          "placement_resource": {
+            "bandwidth": 12000,
+            "mac_addrs": 10000,
+            "routes": 100000,
+            "irbs": {
+              "size": 1000,
+              "start": 1
+            }
+          }
+        },
+        {
+          "installation": {
+            "duration": 5
+          },
+          "interfaces": {
+            "port": [
+              {
+                "name": "ge-0/0/0"
+              },
+              {
+                "name": "ge-0/0/1"
+              },
+              {
+                "name": "ge-0/0/2"
+              },
+              {
+                "name": "ge-0/0/3"
+              }
+            ]
+          },
+          "model": "vMX",
+          "name": "p3",
+          "node_type": "paper-node",
+          "profiles": [],
+          "serial": "VM6AEF5A23CD",
+          "site_id": "cdc72b49-4e3a-406c-b8fb-ef0b74fffaac",
+          "vendor": "Juniper Networks",
+          "placement_resource": {
+            "bandwidth": 12000,
+            "mac_addrs": 10000,
+            "routes": 100000,
+            "irbs": {
+              "size": 1000,
+              "start": 1
+            }
+          }
+        },
+        {
+          "installation": {
+            "duration": 5
+          },
+          "interfaces": {
+            "port": [
+              {
+                "name": "ge-0/0/0"
+              },
+              {
+                "name": "ge-0/0/1"
+              },
+              {
+                "name": "ge-0/0/2"
+              },
+              {
+                "name": "ge-0/0/3"
+              },
+              {
+                "name": "ge-0/0/4"
+              }
+            ]
+          },
+          "model": "vMX",
+          "name": "p4",
+          "node_type": "paper-node",
+          "profiles": [],
+          "serial": "VM6AEF5A2368",
+          "site_id": "0f1ec3d4-a998-4ca6-94b6-92f3efe4cf2c",
+          "vendor": "Juniper Networks",
+          "placement_resource": {
+            "bandwidth": 12000,
+            "mac_addrs": 10000,
+            "routes": 100000,
+            "irbs": {
+              "size": 1000,
+              "start": 1
+            }
+          }
+        },
+        {
+          "installation": {
+            "duration": 5
+          },
+          "interfaces": {
+            "port": [
+              {
+                "name": "ge-0/0/0"
+              },
+              {
+                "name": "ge-0/0/1"
+              },
+              {
+                "name": "ge-0/0/2"
+              },
+              {
+                "name": "ge-0/0/3"
+              },
+              {
+                "name": "ge-0/0/4"
+              }
+            ]
+          },
+          "model": "vMX",
+          "name": "p5",
+          "node_type": "paper-node",
+          "profiles": [],
+          "serial": "VM6AEF5A247B",
+          "site_id": "caf8f586-1dc9-4ef0-8f10-72ded5c348f2",
+          "vendor": "Juniper Networks",
+          "placement_resource": {
+            "bandwidth": 12000,
+            "mac_addrs": 10000,
+            "routes": 100000,
+            "irbs": {
+              "size": 1000,
+              "start": 1
+            }
+          }
+        }
+      ]
+    }
+  }
+}
