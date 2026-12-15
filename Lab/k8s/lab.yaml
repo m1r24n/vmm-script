@@ -3,9 +3,11 @@ name: k8s
 pod: 
   home_dir : /vmm/data/user_disks/irzan
   user: irzan
+  dns: 172.16.11.254
 images:
-  gw: images/gw3.qcow2
-  ubuntu: images/ubuntu2604.qcow2
+  gw:  /vmm/data/user_disks/mochammad.irzan/vmm-images/unix/gw3.qcow2
+  ubuntu: /vmm/data/user_disks/mochammad.irzan/images/ubuntu26.04.qcow2
+  hdb: /vmm/data/base_disks/vmm-cloud/routing-director-2.10.0-ceph-v1.qcow2
 junos_login:
   login: admin
   password: pass01
@@ -87,8 +89,7 @@ vm:
   node1:
     type: pchpv1
     os: ubuntu
-    hd2: 50g
-    hd3: 50g
+    hd2: yes
     interfaces:
       em0: 
         bridge: lan1
@@ -104,8 +105,7 @@ vm:
   node2:
     type: pchpv1
     os: ubuntu
-    hd2: 50g
-    hd3: 50g
+    hd2: yes
     interfaces:
       em0: 
         bridge: lan1
@@ -121,8 +121,7 @@ vm:
   node3:
     type: pchpv1
     os: ubuntu
-    hd2: 50g
-    hd3: 50g
+    hd2: yes
     interfaces:
       em0: 
         bridge: lan1
@@ -138,8 +137,7 @@ vm:
   node4:
     type: pchpv1
     os: ubuntu
-    hd2: 50g
-    hd3: 50g
+    hd2: yes
     interfaces:
       em0: 
         bridge: lan1
@@ -161,12 +159,12 @@ vm:
         family:
           inet: 172.16.13.10/24 
           gateway4: 172.16.13.1
-  ac:
-    type: pcmedium
-    os: ubuntu
-    interfaces:
-      em0: 
-        bridge: lan3
-        family:
-          inet: 172.16.13.11/24 
-          gateway4: 172.16.13.1
+  # ac:
+  #   type: pcmedium
+  #   os: ubuntu
+  #   interfaces:
+  #     em0: 
+  #       bridge: lan3
+  #       family:
+  #         inet: 172.16.13.11/24 
+  #         gateway4: 172.16.13.1

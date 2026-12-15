@@ -1,9 +1,9 @@
 # How to use Juniper VMM
 
-release 0.91
+release 0.92
 ## Overview
 This script is used to create configuration files, which will be used to create and run VMs (Virtual Machines) on Juniper's VMM infastructure.
-The scripts has been modified to work with VMM 4.0
+The scripts has been modified to work with VMM cloud 4.0
 
 ## Caveat
 
@@ -62,17 +62,14 @@ This script requires the following :
 ## VM images
 Before the script is used, the VM images must be available on the VMM.
 
-Please upload the VM images into directory /vmm/data/user_disks/<your_user_name>
+Please upload the VM images into home directory using vmm-cloud [dashboard](https://vmm-cloud.englab.juniper.net) directory
 
-If you are connecting to VMM Lab @ Quincy, then you can copy my images from /vmm/data/user_disks/irzan/images/.
-
-If you are using different VMM lab, then you have to copy the file into it.
 
 ## Scripts
 
 This tool consist of the following script
 - [vmm.py](../vmm.py)
-- [lib1.py](../lib1.py)
+- [lib4.py](../lib4.py)
 - [param1.py](../param1.py)
 - lab configuration (lab.yaml)
 - [requirements.txt](../requirements.txt)
@@ -113,13 +110,11 @@ on your workstation, install it using the following command
 This script is the user interface, which will read the configuration `lab.yaml` and call the library from `lib1.py1
 
 There are different arguments required by this script
-- argument `upload` : to create VMM configuration files and upload them into VMM pod
 - argument `start` : to start the topology inside the VMM
 - argument `stop` : to stop the topology inside the VMM 
 - argument `list` :  to get the list of running VMs
 - argument `set_gw`: to send configuration of gateway (ip address on other interface (em1,em2, etc) and DHCP server configuration)
 - argument `set_host`: to send configuration to Linux VMs
-- argument `create_gw_config`: to create wireguard configuration
 
 
 ## Caution

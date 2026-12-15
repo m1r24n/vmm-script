@@ -14,16 +14,26 @@ pod:
   # home_dir : /vmm/data/user_disks/irzan
   dns: 172.16.62.254
 images:
-  gw: images/gw3.qcow2
-  aos: images/aos_server_6.2.0-117.qcow2
-  aos_ztp: images/apstra-ztp-6.2.0-11.qcow2
-  aos_flow: images/apstra-flow-6.2.0-ubuntu-22.04-7.26.3.qcow2
-  ubuntu: images/ubuntu26.04.qcow2
-  ubuntu2: images/ubuntu26.04_frr_ovs_lxd.qcow2
-  ubuntu3: images/ubuntu24.04.qcow2
-  vsrx: images/junos-vsrx3-x86-64-26.2R1.7.qcow2
-  vjunos_switch: images/vJunos-switch-26.2R1.7.qcow2 
-  vjunos_router: images/vJunos-router-26.2R1.7.qcow2
+  # gw: images/gw3.qcow2
+  # aos: images/aos_server_6.2.0-117.qcow2
+  # aos_ztp: images/apstra-ztp-6.2.0-11.qcow2
+  # aos_flow: images/apstra-flow-6.2.0-ubuntu-22.04-7.26.3.qcow2
+  # ubuntu: images/ubuntu26.04.qcow2
+  # ubuntu2: images/ubuntu26.04_frr_ovs_lxd.qcow2
+  # ubuntu3: images/ubuntu24.04.qcow2
+  # vsrx: images/junos-vsrx3-x86-64-26.2R1.7.qcow2
+  # vjunos_switch: images/vJunos-switch-26.2R1.7.qcow2 
+  # vjunos_router: images/vJunos-router-26.2R1.7.qcow2
+  gw: /vmm/data/user_disks/mochammad.irzan/vmm-images/unix/gw3.qcow2
+  aos: /vmm/data/user_disks/mochammad.irzan/images/aos_server_6.2.1-113.qcow2
+  aos_ztp: /vmm/data/user_disks/mochammad.irzan/images/apstra-ztp-6.2.1-9.qcow2
+  aos_flow: /vmm/data/user_disks/mochammad.irzan/images/apstra-flow-6.2.1-ubuntu-22.04-7.27.0.qcow2
+  ubuntu: /vmm/data/user_disks/mochammad.irzan/images/ubuntu26.04.qcow2
+  ubuntu2: /vmm/data/user_disks/mochammad.irzan/images/ubuntu26.04_frr_lxd.qcow2
+  vjunos_switch: /vmm/data/user_disks/mochammad.irzan/images/vJunos-switch-26.2R1.7.qcow2
+  # vjunos_switch: /vmm/data/user_disks/mochammad.irzan/vmm-images/vjunos-ex/vJunos-switch-26.4R1.9.qcow2
+  vjunos_router: /vmm/data/user_disks/mochammad.irzan/images/vJunos-router-26.2R1.7.qcow2
+  vsrx: /vmm/data/user_disks/mochammad.irzan/images/junos-vsrx3-x86-64-26.2R1.7.qcow2
 junos_login:
   login: admin
   password: pass01
@@ -139,16 +149,16 @@ vm:
         family:
           inet: 172.16.53.5/24 
           gateway4: 172.16.53.254
-  ac:
-    type: pcmedium
-    os: ubuntu3
-    vnc: yes
-    interfaces: 
-      em0: 
-        bridge: mgmt1
-        family:
-          inet: 172.16.61.200/24 
-          gateway4: 172.16.61.254
+  # ac:
+  #   type: pcmedium
+  #   os: ubuntu3
+  #   vnc: yes
+  #   interfaces: 
+  #     em0: 
+  #       bridge: mgmt1
+  #       family:
+  #         inet: 172.16.61.200/24 
+  #         gateway4: 172.16.61.254
   fw1:
     type: vsrx
     interfaces:
@@ -342,9 +352,10 @@ vm:
         family:
           inet: 172.16.51.10/24
           gateway4: 172.16.51.254
-  dc1spine1:
+  dc1sw1:
     type: vjunos_switch
     ztp: yes
+    mgmt_dhcp: true
     interfaces:
       mgmt: 
         bridge: site1
@@ -374,9 +385,10 @@ vm:
         bridge: d1s1p10
       ge-0/0/11: 
         bridge: d1s1p11
-  dc1spine2:
+  dc1sw2:
     type: vjunos_switch
     ztp: yes
+    mgmt_dhcp: true
     interfaces:
       mgmt: 
         bridge: site1
@@ -406,9 +418,10 @@ vm:
         bridge: d1s2p10
       ge-0/0/11: 
         bridge: d1s2p11
-  dc1spine3:
+  dc1sw3:
     type: vjunos_switch
     ztp: yes
+    mgmt_dhcp: true
     interfaces:
       mgmt: 
         bridge: site1
@@ -438,9 +451,10 @@ vm:
         bridge: d1s3p10
       ge-0/0/11: 
         bridge: d1s3p11
-  dc1spine4:
+  dc1sw4:
     type: vjunos_switch
     ztp: yes
+    mgmt_dhcp: true
     interfaces:
       mgmt: 
         bridge: site1
@@ -470,9 +484,10 @@ vm:
         bridge: d1s4p10
       ge-0/0/11: 
         bridge: d1s4p11
-  dc1leaf1:
+  dc1sw5:
     type: vjunos_switch
     ztp: yes
+    mgmt_dhcp: true
     interfaces:
       mgmt: 
         bridge: site1
@@ -502,9 +517,10 @@ vm:
         bridge: d1s3p1
       ge-0/0/11: 
         bridge: d1s4p1
-  dc1leaf2:
+  dc1sw6:
     type: vjunos_switch
     ztp: yes
+    mgmt_dhcp: true
     interfaces:
       mgmt: 
         bridge: site1
@@ -534,9 +550,10 @@ vm:
         bridge: d1s3p2
       ge-0/0/11: 
         bridge: d1s4p2
-  dc1leaf3:
+  dc1sw7:
     type: vjunos_switch
     ztp: yes
+    mgmt_dhcp: true
     interfaces:
       mgmt: 
         bridge: site1
@@ -566,9 +583,10 @@ vm:
         bridge: d1s3p3
       ge-0/0/11: 
         bridge: d1s4p3
-  dc1leaf4:
+  dc1sw8:
     type: vjunos_switch
     ztp: yes
+    mgmt_dhcp: true
     interfaces:
       mgmt: 
         bridge: site1
@@ -598,9 +616,10 @@ vm:
         bridge: d1s3p4
       ge-0/0/11: 
         bridge: d1s4p4
-  dc1leaf5:
+  dc1sw9:
     type: vjunos_switch
     ztp: yes
+    mgmt_dhcp: true
     interfaces:
       mgmt: 
         bridge: site1
@@ -630,9 +649,10 @@ vm:
         bridge: d1s3p5
       ge-0/0/11: 
         bridge: d1s4p5
-  dc1leaf6:
+  dc1sw10:
     type: vjunos_switch
     ztp: yes
+    mgmt_dhcp: true
     interfaces:
       mgmt: 
         bridge: site1
@@ -662,9 +682,10 @@ vm:
         bridge: d1s3p6
       ge-0/0/11: 
         bridge: d1s4p6
-  dc1leaf7:
+  dc1sw11:
     type: vjunos_switch
     ztp: yes
+    mgmt_dhcp: true
     interfaces:
       mgmt: 
         bridge: site1
@@ -694,9 +715,10 @@ vm:
         bridge: d1s3p7
       ge-0/0/11: 
         bridge: d1s4p7
-  dc1leaf8:
+  dc1sw12:
     type: vjunos_switch
     ztp: yes
+    mgmt_dhcp: true
     interfaces:
       mgmt: 
         bridge: site1
@@ -739,6 +761,7 @@ vm:
   dc2sw1:
     type: vjunos_switch
     ztp: yes
+    mgmt_dhcp: true
     interfaces:
       mgmt: 
         bridge: site2
@@ -771,6 +794,7 @@ vm:
   dc2sw2:
     type: vjunos_switch
     ztp: yes
+    mgmt_dhcp: true
     interfaces:
       mgmt: 
         bridge: site2

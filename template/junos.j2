@@ -58,6 +58,9 @@ interfaces {
     }
 }
 {% elif type == 'vjunos_switch' -%}
+system {
+     commit synchronize;
+}
 chassis {
     network-services enhanced-ip;
     evpn-vxlan-default-switch-support;

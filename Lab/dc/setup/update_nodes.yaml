@@ -17,12 +17,12 @@
   vars:
     user: ubuntu
   tasks:
-    - name: install wireguard, novnc and websockify
-      ansible.builtin.apt:
-        pkg:
-        - wireguard-tools
-        - novnc
-        - websockify
+    # - name: install wireguard, novnc and websockify
+    #   ansible.builtin.apt:
+    #     pkg:
+    #     - wireguard-tools
+    #     - novnc
+    #     - websockify
     - name: Add entries into /etc/coredns/vmmlab.com.db
       ansible.builtin.blockinfile:
         path: /etc/coredns/vmmlab.com.db
@@ -86,3 +86,4 @@
       ansible.builtin.command: netplan apply
       changed_when: true
 
+# sudo apt autoremove -y wireguard-tools novnc websockify

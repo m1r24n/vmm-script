@@ -279,12 +279,12 @@ def change_ztp(d1):
                         d1['vm'][i]['ztp'] = True
             if 'mgmt_dhcp' not in d1['vm'][i].keys():
                 d1['vm'][i]['mgmt_dhcp'] = False
-            else:
-                if type(d1['vm'][i]['mgmt_dhcp'])==int:
-                    if d1['vm'][i]['mgmt_dhcp'] <= 0:
-                        d1['vm'][i]['mgmt_dhcp'] = False
-                    else:
-                        d1['vm'][i]['mgmt_dhcp'] = True
+            # else:
+            #     if type(d1['vm'][i]['mgmt_dhcp'])==int:
+            #         if d1['vm'][i]['mgmt_dhcp'] <= 0:
+            #             d1['vm'][i]['mgmt_dhcp'] = False
+            #         else:
+            #             d1['vm'][i]['mgmt_dhcp'] = True
             if 'mgmt_instc' not in d1['vm'][i].keys():
                 d1['vm'][i]['mgmt_instc'] = True
             else:
@@ -1221,8 +1221,8 @@ def set_gw_v3(d1,run_it):
     with open(d1['template']['set_gw3']) as f1:
         t1=f1.read()
     set_gw_script=Template(t1).render(set_gw_param)
-    file1=param1.tmp_dir + 'set_gw.sh'
-    with open(file1,"w") as f1:
+    file2=param1.tmp_dir + 'set_gw.sh'
+    with open(file2,"w") as f1:
         f1.write(set_gw_script)
     if run_it:
         print("uploading kea-dhcp4.conf to gw")
@@ -1234,7 +1234,7 @@ def set_gw_v3(d1,run_it):
         # ssh=connect_to_gw(d1)
         ssh.exec_command("mkdir ~/tftp")
         # sftp=ssh.open_sftp()
-        sftp.put(file1,'set_gw.sh')
+        sftp.put(file2,'set_gw.sh')
         sftp.close()
         for i in d1['vm'].keys():
             if d1['vm'][i]['type'] in ['vjunos_switch','vjunos_router','vjunos_evolved','vjunos_evolvedBX','aos_cx','sonic'] and d1['vm'][i]['ztp']:
