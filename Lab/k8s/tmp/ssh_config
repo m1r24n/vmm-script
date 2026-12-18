@@ -1,0 +1,54 @@
+### by vmm-v3-script ###
+Host *
+    StrictHostKeyChecking no
+
+host gw
+    hostname 10.54.179.221
+    user ubuntu
+    IdentityFile ~/.ssh/k8s
+
+host node0a
+    ProxyCommand ssh -W 172.16.11.11:22 gw
+    user ubuntu
+    IdentityFile ~/.ssh/k8s
+
+host node0b
+    ProxyCommand ssh -W 172.16.11.12:22 gw
+    user ubuntu
+    IdentityFile ~/.ssh/k8s
+
+host node0c
+    ProxyCommand ssh -W 172.16.11.13:22 gw
+    user ubuntu
+    IdentityFile ~/.ssh/k8s
+
+host node1
+    ProxyCommand ssh -W 172.16.11.21:22 gw
+    user ubuntu
+    IdentityFile ~/.ssh/k8s
+
+host node2
+    ProxyCommand ssh -W 172.16.11.22:22 gw
+    user ubuntu
+    IdentityFile ~/.ssh/k8s
+
+host node3
+    ProxyCommand ssh -W 172.16.11.23:22 gw
+    user ubuntu
+    IdentityFile ~/.ssh/k8s
+
+host node4
+    ProxyCommand ssh -W 172.16.11.24:22 gw
+    user ubuntu
+    IdentityFile ~/.ssh/k8s
+
+host nfs1
+    ProxyCommand ssh -W 172.16.11.25:22 gw
+    user ubuntu
+    IdentityFile ~/.ssh/k8s
+
+host registry
+    ProxyCommand ssh -W 172.16.13.10:22 gw
+    user ubuntu
+    IdentityFile ~/.ssh/k8s
+

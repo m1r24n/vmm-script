@@ -2059,7 +2059,7 @@ def create_lab_config(d1):
                 dsk2  = d1['images']['hdb']
                 if 'hd3' in d1['vm'][i].keys():
                     print(f"vm ${i} has hd3")
-                    dsk3  = d1['images']['hdb']
+                    dsk3  = d1['images']['hdc']
                     # d2['vm']={i : { 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2,'disk3':dsk3,'install':path1, 'intf':{}}}
                     d2['vm']={i : { 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2,'disk3':dsk3, 'intf':{}}}
                 else:
@@ -2082,7 +2082,7 @@ def create_lab_config(d1):
             if 'hd2' in d1['vm'][i].keys():
                 dsk2  = d1['images']['hdb']
                 if 'hd3' in d1['vm'][i].keys():
-                    dsk3  = d1['images']['hdb']
+                    dsk3  = d1['images']['hdc']
                     # d2['vm'][i]={ 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2,'disk3':dsk3,'install':path1, 'intf':{}}
                     d2['vm'][i]={ 'type': param1.vm_type[type], 'disk': dsk,'disk2': dsk2,'disk3':dsk3,'intf':{}}
                 else:

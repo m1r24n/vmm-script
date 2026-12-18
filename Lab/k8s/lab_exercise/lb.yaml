@@ -19,7 +19,7 @@ metadata:
   labels:
     app: webserver2
 spec:
-  replicas: 5
+  replicas: 3
   selector:
     matchLabels:
       app: webserver2

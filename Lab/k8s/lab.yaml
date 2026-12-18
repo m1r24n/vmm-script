@@ -7,16 +7,11 @@ pod:
 images:
   gw:  /vmm/data/user_disks/mochammad.irzan/vmm-images/unix/gw3.qcow2
   ubuntu: /vmm/data/user_disks/mochammad.irzan/images/ubuntu26.04.qcow2
-  hdb: /vmm/data/base_disks/vmm-cloud/routing-director-2.10.0-ceph-v1.qcow2
+  hdb: /vmm/data/user_disks/mochammad.irzan/images/hdb.qcow2
+  hdc: /vmm/data/user_disks/mochammad.irzan/images/hdc.qcow2
 junos_login:
   login: admin
   password: pass01
-wg:
-  prefix_allowed:
-  - 172.16.1.0/24 
-  - 172.16.11.0/24
-  - 172.16.12.0/24
-  - 172.16.13.0/24
 vm:
   gw:
     type: gw
@@ -27,18 +22,18 @@ vm:
       em1: 
         bridge: lan1
         family:
-          inet: 172.16.11.1/24
+          inet: 172.16.11.254/24
         dhcp_range: 172.16.11.5-172.16.11.100
         mtu: 9000
       em2: 
         bridge: lan2
         family:
-          inet: 172.16.12.1/24
+          inet: 172.16.12.254/24
         mtu: 9000
       em3: 
         bridge: lan3
         family:
-          inet: 172.16.13.1/24
+          inet: 172.16.13.254/24
         mtu: 9000
         dhcp_range: 172.16.13.5-172.16.13.15
   node0a:
@@ -49,7 +44,7 @@ vm:
         bridge: lan1 
         family:
           inet: 172.16.11.11/24 
-          gateway4: 172.16.11.1
+          gateway4: 172.16.11.254
         mtu: 9000
       em1: 
         bridge: lan2
@@ -64,7 +59,7 @@ vm:
         bridge: lan1 
         family:
           inet: 172.16.11.12/24 
-          gateway4: 172.16.11.1
+          gateway4: 172.16.11.254
         mtu: 9000
       em1: 
         bridge: lan2
@@ -79,7 +74,7 @@ vm:
         bridge: lan1 
         family:
           inet: 172.16.11.13/24 
-          gateway4: 172.16.11.1
+          gateway4: 172.16.11.254
         mtu: 9000
       em1: 
         bridge: lan2
@@ -90,12 +85,13 @@ vm:
     type: pchpv1
     os: ubuntu
     hd2: yes
+    hd3: ye
     interfaces:
       em0: 
         bridge: lan1
         family:
           inet: 172.16.11.21/24 
-          gateway4: 172.16.11.1
+          gateway4: 172.16.11.254
         mtu: 9000
       em1: 
         bridge: lan2
@@ -106,12 +102,13 @@ vm:
     type: pchpv1
     os: ubuntu
     hd2: yes
+    hd3: yes
     interfaces:
       em0: 
         bridge: lan1
         family:
           inet: 172.16.11.22/24 
-          gateway4: 172.16.11.1
+          gateway4: 172.16.11.254
         mtu: 9000
       em1: 
         bridge: lan2
@@ -122,12 +119,13 @@ vm:
     type: pchpv1
     os: ubuntu
     hd2: yes
+    hd3: yes
     interfaces:
       em0: 
         bridge: lan1
         family:
           inet: 172.16.11.23/24 
-          gateway4: 172.16.11.1
+          gateway4: 172.16.11.254
         mtu: 9000
       em1: 
         bridge: lan2
@@ -138,17 +136,35 @@ vm:
     type: pchpv1
     os: ubuntu
     hd2: yes
+    hd3: yes
     interfaces:
       em0: 
         bridge: lan1
         family:
           inet: 172.16.11.24/24 
-          gateway4: 172.16.11.1
+          gateway4: 172.16.11.254
         mtu: 9000
       em1: 
         bridge: lan2
         family:
           inet: 172.16.12.24/24 
+        mtu: 9000
+  nfs1:
+    type: pcmedium
+    os: ubuntu
+    hd2: yes
+    hd3: yes
+    interfaces:
+      em0: 
+        bridge: lan1
+        family:
+          inet: 172.16.11.25/24 
+          gateway4: 172.16.11.254
+        mtu: 9000
+      em1: 
+        bridge: lan2
+        family:
+          inet: 172.16.12.25/24 
         mtu: 9000
   registry:
     type: pcmedium
@@ -158,7 +174,7 @@ vm:
         bridge: lan3
         family:
           inet: 172.16.13.10/24 
-          gateway4: 172.16.13.1
+          gateway4: 172.16.13.254
   # ac:
   #   type: pcmedium
   #   os: ubuntu

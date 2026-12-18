@@ -6,7 +6,7 @@ metadata:
   namespace: metallb-system
 spec:
   addresses:
-  - 172.16.1.1 - 172.16.1.100
+  - 172.16.1.0/24
 ---
 apiVersion: metallb.io/v1beta1
 kind: BGPAdvertisement
@@ -26,4 +26,4 @@ metadata:
 spec:
   myASN: 65000
   peerASN: 65000
-  peerAddress: 172.16.12.1
+  peerAddress: 172.16.12.254

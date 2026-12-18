@@ -1,0 +1,42 @@
+#service-web-lb.yaml 
+apiVersion: v1
+kind: Service
+metadata:
+  name: simple-node1
+spec:
+  selector:
+    app: simple-node1
+  type: LoadBalancer
+  ports:
+  - targetPort: 3000
+    port: 3000
+---
+#rc-webserver-do.yaml 
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: simple-node1
+  labels:
+    app: simple-node1
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: simple-node1
+    matchExpressions:
+      - {key: app, operator: In, values: [simple-node1]}
+  template:
+    metadata:
+      name: simple-node1
+      labels:
+        app: simple-node1
+    spec:
+      containers: 
+      - name: simple-node1
+        image: 172.16.13.10:5000/simple-node:0.1
+        imagePullPolicy: Always
+        securityContext:
+           privileged: true
+        ports: 
+        - containerPort: 3000
+

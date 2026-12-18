@@ -43,11 +43,51 @@
           server node0a 172.16.11.11:6443 check
           server node0b 172.16.11.12:6443 check
           server node0c 172.16.11.13:6443 check
-  - name: Create file /home/ubuntu/download.sh
+  # - name: Unconditionally reboot the machine with all defaults
+  #   tags:
+  #     - rebootgw
+  #   ansible.builtin.reboot:
+  #     msg: "Rebooting machine in 5 seconds"
+- name: install software on node nfs1
+  hosts: 
+  - nfs1
+  become: yes
+  vars:
+    user: ubuntu
+  tasks:
+  - name: install software
+    ansible.builtin.apt:
+      pkg:
+      - nfs-kernel-server
+  - name: create directory /home/nfs
+    ansible.builtin.file:
+      path: /home/nfs
+      state: directory
+      mode: '0777'
+      owner: "nobody"
+      group: "nogroup"
+  - name: create directory /home/k8s
+    ansible.builtin.file:
+      path: /home/k8s
+      state: directory
+      mode: '0777'
+      owner: "nobody"
+      group: "nogroup"
+  - name: add entry into /etc/exports
+    tags:
+    - exports
+    ansible.builtin.copy:
+      dest: /etc/exports
+      content: |
+        /home/nfs 172.16.12.0/24(rw,sync,no_subtree_check)
+        /home/nfs 172.16.13.0/24(rw,sync,no_subtree_check)
+        /home/k8s 172.16.12.0/24(rw,sync,no_subtree_check)
+
+  - name: Create file /home/nfs/download.sh
     tags:
     - download
     ansible.builtin.copy:
-      dest: /home/ubuntu/download.sh
+      dest: /home/nfs/download.sh
       mode: '0755'
       content: |
         #!/usr/bin/env bash
@@ -56,18 +96,46 @@
         curl -L -O https://raw.githubusercontent.com/containerd/containerd/main/containerd.service
         curl -L -O https://github.com/opencontainers/runc/releases/download/v1.6.0/runc.amd64
         curl -L -O https://github.com/containernetworking/plugins/releases/download/v1.10.0/cni-plugins-linux-amd64-v1.10.0.tgz
-        for i in node{1..4}
-        do
-          scp containerd-2.4.3-linux-amd64.tar.gz ubuntu@${i}:~/
-          scp containerd.service ubuntu@${i}:~/
-          scp runc.amd64 ubuntu@${i}:~/
-          scp cni-plugins-linux-amd64-v1.10.0.tgz ubuntu@${i}:~/
-        done
-  # - name: Unconditionally reboot the machine with all defaults
-  #   tags:
-  #     - rebootgw
-  #   ansible.builtin.reboot:
-  #     msg: "Rebooting machine in 5 seconds"
+        #for i in node0{a..c} node{1..4}
+        #do
+        #  scp containerd-2.4.3-linux-amd64.tar.gz ubuntu@${i}:~/
+        #  scp containerd.service ubuntu@${i}:~/
+        #  scp runc.amd64 ubuntu@${i}:~/
+        #  scp cni-plugins-linux-amd64-v1.10.0.tgz ubuntu@${i}:~/
+        #done
+  - name: Create file /home/nfs/install_containerd.sh
+    ansible.builtin.copy:
+      dest: /home/nfs/install_containerd.sh
+      mode: '0755'
+      content: |
+        #!/usr/bin/env bash
+        export CTR="containerd-2.4.3-linux-amd64.tar.gz"
+        export CNI_PLUGINS="cni-plugins-linux-amd64-v1.10.0.tgz"
+        sudo tar Cxzvf /usr/local ${CTR}
+        sudo mkdir -p /usr/local/lib/systemd/system/
+        sudo cp ./containerd.service /usr/local/lib/systemd/system/
+        sudo systemctl daemon-reload
+        sudo systemctl enable --now containerd
+        sudo install -m 755 runc.amd64 /usr/local/sbin/runc
+        sudo mkdir -p /opt/cni/bin
+        sudo tar Cxzvf /opt/cni/bin ${CNI_PLUGINS}
+        sudo mkdir -p /etc/containerd
+        containerd config default | sudo tee /etc/containerd/config.toml
+        sudo sed -i -e "s/SystemdCgroup = false/SystemdCgroup = true/" /etc/containerd/config.toml
+        sudo systemctl restart containerd
+  - name: Create file /home/ubuntu/install_kubeadm.sh
+    ansible.builtin.copy:
+      dest: /home/nfs/install_kubeadm.sh
+      mode: '0755'
+      content: |
+        sudo apt-get update
+        sudo apt-get install -y apt-transport-https ca-certificates curl gpg
+        curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.37/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+        echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.37/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+        sudo apt -y update
+        sudo apt install -y kubelet kubeadm kubectl
+        sudo apt-mark hold kubelet kubeadm kubectl
+        sudo systemctl enable --now kubelet
 - name: install software on node registry
   hosts: 
   - registry
@@ -80,6 +148,7 @@
       pkg:
       - podman
       - containerd
+      - nfs-common
   - name: create file run_registry.sh
     ansible.builtin.copy:
       dest: /home/ubuntu/run_registry.sh
@@ -104,63 +173,51 @@
           scp ~/registry/certs/registry.crt ${i}:~/
           ssh ${i} "sudo cp /home/ubuntu/registry.crt /etc/ssl/certs; sudo reboot"
         done
-- name: enable ipv4/ipv6 forwarding
+- name: install and configure on node k8s
   hosts: k8s
   become: yes
   vars:
     user: ubuntu
   tasks:
+  - name: install software
+    ansible.builtin.apt:
+      pkg:
+      # - novnc
+      # - websockify
+      # - wireguard-tools
+      - nfs-common
   - name: Add entries into /etc/sysctl.conf
     tags:
     - sysctl
-    ansible.builtin.blockinfile:
-      path: /etc/sysctl.conf
-      marker: "; {mark} ANSIBLE MANAGED BLOCK"
-      block: |
+    ansible.builtin.copy:
+      dest: /etc/sysctl.d/01_forward.conf
+      content: |
         net.ipv4.ip_forward = 1
         net.ipv6.conf.all.forwarding = 1
   - name: Add entries into /etc/modules-load.d/modules.conf
     tags:
     - modules
-    ansible.builtin.blockinfile:
-      path: /etc/modules-load.d/modules.conf
-      marker: "# {mark} ANSIBLE MANAGED BLOCK"
-      block: |
+    ansible.builtin.copy:
+      dest: /etc/modules-load.d/k8s.conf
+      content: |
         rbd 
         br_netfilter
-  - name: Create file /home/ubuntu/install_containerd.sh
-    ansible.builtin.copy:
-      dest: /home/ubuntu/install_containerd.sh
-      mode: '0755'
-      content: |
-        #!/usr/bin/env bash
-        export CTR="containerd-2.4.3-linux-amd64.tar.gz"
-        export CNI_PLUGINS="cni-plugins-linux-amd64-v1.10.0.tgz"
-        sudo tar Cxzvf /usr/local ${CTR}
-        sudo mkdir -p /usr/local/lib/systemd/system/
-        sudo cp ./containerd.service /usr/local/lib/systemd/system/
-        sudo systemctl daemon-reload
-        sudo systemctl enable --now containerd
-        sudo install -m 755 runc.amd64 /usr/local/sbin/runc
-        sudo mkdir -p /opt/cni/bin
-        sudo tar Cxzvf /opt/cni/bin ${CNI_PLUGINS}
-        sudo mkdir -p /etc/containerd
-        containerd config default | sudo tee /etc/containerd/config.toml
-        sudo sed -i -e "s/SystemdCgroup = false/SystemdCgroup = true/" /etc/containerd/config.toml
-        sudo systemctl restart containerd
-  - name: Create file /home/ubuntu/install_kubeadm.sh
-    ansible.builtin.copy:
-      dest: /home/ubuntu/install_kubeadm.sh
-      mode: '0755'
-      content: |
-        sudo apt-get update
-        sudo apt-get install -y apt-transport-https ca-certificates curl gpg
-        curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.37/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
-        echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.37/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
-        sudo apt -y update
-        sudo apt install -y kubelet kubeadm kubectl
-        sudo apt-mark hold kubelet kubeadm kubectl
-        sudo systemctl enable --now kubelet
+  - name: create directory /home/nfs
+    ansible.builtin.file:
+      path: /home/nfs
+      state: directory
+      mode: '0777'
+      owner: "nobody"
+      group: "nogroup"
+- name: reboot
+  hosts: 
+  - registry
+  - k8s
+  - nfs1
+  become: yes
+  vars:
+    user: ubuntu
+  tasks:
   - name: Unconditionally reboot the machine with all defaults
     tags:
       - reboot

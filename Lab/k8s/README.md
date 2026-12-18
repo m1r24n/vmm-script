@@ -219,12 +219,12 @@ Documentation can be found [here](https://docs.cilium.io/en/stable/gettingstarte
        if [ "$(uname -m)" = "aarch64" ]; then CLI_ARCH=arm64; fi
        curl -L --fail --remote-name-all https://github.com/cilium/cilium-cli/releases/download/${CILIUM_CLI_VERSION}/cilium-linux-${CLI_ARCH}.tar.gz{,.sha256sum}
        sha256sum --check cilium-linux-${CLI_ARCH}.tar.gz.sha256sum
-       sudo tar xzvfC cilium-linux-${CLI_ARCH}.tar.gz /usr/local/bin
+       sudo tar xzvfC cilium-linux-${CLI_ARCH}.tar.gz /usr/local/bin`
        rm cilium-linux-${CLI_ARCH}.tar.gz{,.sha256sum}
 
 2. install cilium 
 
-       cilium install --version 1.19.3
+       cilium install --version 1.20.5
 
 ## install metallb as loadbalancer for k8s cluster
 
@@ -242,9 +242,7 @@ Documentation can be found [here](https://metallb.io/)
 
 2. Install metallab as loadbalancer
 
-       kubectl apply -f https://raw.githubusercontent.com/metallb/metallb/v0.15.3/config/manifests/metallb-native.yaml
-
-       kubectl delete -f https://raw.githubusercontent.com/metallb/metallb/v0.15.3/config/manifests/metallb-native.yaml
+       kubectl apply -f https://raw.githubusercontent.com/metallb/metallb/v0.16.2/config/manifests/metallb-frr-k8s.yaml
 
 3. configure IP pool and 
 
@@ -277,7 +275,7 @@ Documentation can be found [here](https://metallb.io/)
        spec:
          myASN: 65000
          peerASN: 65000
-         peerAddress: 172.16.12.1
+         peerAddress: 172.16.12.254
        EOF
        kubectl apply -f metallb_config.yaml
        kubectl label nodes node0 --overwrite node.kubernetes.io/exclude-from-external-load-balancers=false
@@ -290,9 +288,38 @@ Documentation can be found [here](https://metallb.io/)
 1. configure frr with the following configuration
 
        router bgp 65000
-         neighbor 172.16.12.10 remote-as 65000
          neighbor 172.16.12.11 remote-as 65000
          neighbor 172.16.12.12 remote-as 65000
          neighbor 172.16.12.13 remote-as 65000
-         neighbor 172.16.12.14 remote-as 65000
+         neighbor 172.16.12.21 remote-as 65000
+         neighbor 172.16.12.22 remote-as 65000
+         neighbor 172.16.12.23 remote-as 65000
+         neighbor 172.16.12.24 remote-as 65000
        exit
+
+
+## NFS access
+
+1. configure nfs server
+
+       sudo mkdir -p /home/nfs
+       sudo chown -R nobody:nogroup /home/nfs
+       sudo chmod 775 /home/nfs
+       sudo mkdir -p /home/k8s
+       sudo chown -R nobody:nogroup /home/k8s
+       sudo chmod 775 /home/k8s
+       
+       cat << EOF | sudo tee /etc/exports
+       /home/nfs 172.16.12.0/24(rw,sync,no_subtree_check)
+       /home/k8s 172.16.12.0/24(rw,sync,no_subtree_check)
+       /home/nfs 172.16.13.0/24(rw,sync,no_subtree_check)
+       EOF
+       
+       sudo systemctl restart nfs-kernel-server
+
+2. configure nfs client
+
+       sudo mkdir /home/nfs
+       sudo chmod 0777 /home/nfs
+       sudo chown -R nobody:nogroup /home/nfs
+       sudo mount -t nfs4 -o rw 172.16.12.25:/home/nfs /home/nfs
