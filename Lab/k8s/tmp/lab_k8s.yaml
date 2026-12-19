@@ -1,33 +1,36 @@
-tid: '0xab8ca44f'
+tid: '0xa29d0c9f'
 vm:
+  ac:
+    mac: 56:04:1e:00:33:0d
+    serial_port: q-pod-89k.englab.juniper.net:15330
   gw:
-    ip: 10.54.179.221
-    mac: 54:04:0a:36:b3:dd
-    serial_port: q-pod-89s.englab.juniper.net:15314
+    ip: 10.54.169.89
+    mac: 54:04:0a:36:a9:59
+    serial_port: q-pod-89s.englab.juniper.net:15315
   nfs1:
-    mac: 56:04:1e:00:43:49
-    serial_port: q-pod-88g.englab.juniper.net:15119
+    mac: 56:04:1e:00:0a:b6
+    serial_port: q-pod-88r.englab.juniper.net:15137
   node0a:
-    mac: 56:04:1e:00:1a:66
-    serial_port: q-pod-89d.englab.juniper.net:15253
+    mac: 56:04:1e:00:1b:2e
+    serial_port: q-pod-88w.englab.juniper.net:15440
   node0b:
-    mac: 56:04:1e:00:68:94
-    serial_port: q-pod-88w.englab.juniper.net:15438
+    mac: 56:04:1e:00:37:b8
+    serial_port: q-pod-88m.englab.juniper.net:15124
   node0c:
-    mac: 56:04:1e:00:6c:ee
-    serial_port: q-pod-88u.englab.juniper.net:15117
+    mac: 56:04:1e:00:6d:10
+    serial_port: q-pod-90i.englab.juniper.net:15256
   node1:
-    mac: 56:04:1e:00:47:59
-    serial_port: q-pod-88r.englab.juniper.net:15136
+    mac: 56:04:1e:00:62:2e
+    serial_port: q-pod-88h.englab.juniper.net:15345
   node2:
-    mac: 56:04:1e:00:44:2b
-    serial_port: q-pod-88c.englab.juniper.net:15051
+    mac: 56:04:1e:00:43:7f
+    serial_port: q-pod-90t.englab.juniper.net:15310
   node3:
-    mac: 56:04:1e:00:60:ee
-    serial_port: q-pod-90i.englab.juniper.net:15255
+    mac: 56:04:1e:00:3b:53
+    serial_port: q-pod-89f.englab.juniper.net:15167
   node4:
-    mac: 56:04:1e:00:61:d5
-    serial_port: q-pod-89k.englab.juniper.net:15329
+    mac: 56:04:1e:00:5a:e0
+    serial_port: q-pod-89d.englab.juniper.net:15254
   registry:
-    mac: 56:04:1e:00:08:13
-    serial_port: q-pod-90x.englab.juniper.net:15129
+    mac: 56:04:1e:00:68:c6
+    serial_port: q-pod-88d.englab.juniper.net:15304

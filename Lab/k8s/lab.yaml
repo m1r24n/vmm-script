@@ -5,8 +5,9 @@ pod:
   user: irzan
   dns: 172.16.11.254
 images:
-  gw:  /vmm/data/user_disks/mochammad.irzan/vmm-images/unix/gw3.qcow2
+  gw:  /vmm/data/user_disks/mochammad.irzan/images/gw3.qcow2
   ubuntu: /vmm/data/user_disks/mochammad.irzan/images/ubuntu26.04.qcow2
+  ubuntu2: /vmm/data/user_disks/mochammad.irzan/images/ubuntu24.04.qcow2
   hdb: /vmm/data/user_disks/mochammad.irzan/images/hdb.qcow2
   hdc: /vmm/data/user_disks/mochammad.irzan/images/hdc.qcow2
 junos_login:
@@ -36,6 +37,15 @@ vm:
           inet: 172.16.13.254/24
         mtu: 9000
         dhcp_range: 172.16.13.5-172.16.13.15
+  ac:
+    type: pcsmall
+    os: ubuntu2
+    interfaces:
+      em0: 
+        bridge: lan1
+        family:
+          inet: 172.16.11.10/24
+          gateway4: 172.16.11.254
   node0a:
     type: pcsmall
     os: ubuntu

@@ -278,9 +278,10 @@ Documentation can be found [here](https://metallb.io/)
          peerAddress: 172.16.12.254
        EOF
        kubectl apply -f metallb_config.yaml
-       kubectl label nodes node0 --overwrite node.kubernetes.io/exclude-from-external-load-balancers=false
-       kubectl label nodes node1 --overwrite node.kubernetes.io/exclude-from-external-load-balancers=false
-       kubectl label nodes node2 --overwrite node.kubernetes.io/exclude-from-external-load-balancers=false
+
+       kubectl label nodes node0a --overwrite node.kubernetes.io/exclude-from-external-load-balancers=false
+       kubectl label nodes node0b --overwrite node.kubernetes.io/exclude-from-external-load-balancers=false
+       kubectl label nodes node0c --overwrite node.kubernetes.io/exclude-from-external-load-balancers=false
 
 
 ## configure frr on node GW
@@ -323,3 +324,11 @@ Documentation can be found [here](https://metallb.io/)
        sudo chmod 0777 /home/nfs
        sudo chown -R nobody:nogroup /home/nfs
        sudo mount -t nfs4 -o rw 172.16.12.25:/home/nfs /home/nfs
+       cd /home/nfs
+
+
+       sudo mkdir /home/k8s
+       sudo chmod 0777 /home/k8s
+       sudo chown -R nobody:nogroup /home/k8s
+       sudo mount -t nfs4 -o rw 172.16.12.25:/home/k8s /home/k8s
+       cd /home/k8s

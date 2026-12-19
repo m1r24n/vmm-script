@@ -3,7 +3,12 @@ Host *
     StrictHostKeyChecking no
 
 host gw
-    hostname 10.54.179.221
+    hostname 10.54.169.89
+    user ubuntu
+    IdentityFile ~/.ssh/k8s
+
+host ac
+    ProxyCommand ssh -W 172.16.11.10:22 gw
     user ubuntu
     IdentityFile ~/.ssh/k8s
 

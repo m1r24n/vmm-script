@@ -19,6 +19,7 @@ EOF
 cat << EOF | sudo tee /etc/coredns/vmmlab.com.db
 \$ORIGIN vmmlab.com.
 @    IN       SOA    vmmlab.com. mir.vmmlab.com 2502011720 7200 3600 1209600 3600
+ac IN A 172.16.11.10
 node0a IN A 172.16.11.11
 node0b IN A 172.16.11.12
 node0c IN A 172.16.11.13

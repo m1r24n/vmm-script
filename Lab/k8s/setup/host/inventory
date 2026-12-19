@@ -17,5 +17,6 @@ node3
 node4
 nfs1
 registry
+ac
 [all:vars]
 ansible_python_interpreter=python3
